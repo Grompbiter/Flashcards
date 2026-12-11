@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFF7E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1E2832" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kelime Kartları">
+<title>Kelime Kartları · Week 1–13</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23B46A72'/%3E%3Crect x='12' y='16' width='40' height='32' rx='6' fill='%23FFF7E6'/%3E%3Cline x1='12' y1='25' x2='52' y2='25' stroke='%23F7C8D3' stroke-width='2.5'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='15' fill='%232D3A47'%3EAa%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%23B46A72'/%3E%3Crect x='30' y='44' width='120' height='92' rx='14' fill='%23FFF7E6'/%3E%3Cline x1='30' y1='70' x2='150' y2='70' stroke='%23F7C8D3' stroke-width='6'/%3E%3Ctext x='90' y='118' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='44' fill='%232D3A47'%3EAa%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Renk Paleti: Vanilla Cream #FFF7E6 · Blush Petal #F7C8D3 · Rosewood #B46A72 · Sage Leaf #A8B58A · Misty Sky #A9B7C6 · Midnight Lagoon #2D3A47 */
+:root {
+  --vanilla:#FFF7E6;
+  --blush:#F7C8D3;
+  --rosewood:#B46A72;
+  --sage:#A8B58A;
+  --misty:#A9B7C6;
+  --lagoon:#2D3A47;
+
+  --bg:#FFF7E6;
+  --paper:#FFFDF8;
+  --ink:#2D3A47;
+  --muted:#6E7D8B;
+  --line:#E6DEC8;
+  --accent:#B46A72;
+  --accent-soft:#F7C8D3;
+  --flag:#B46A72;
+  --flag-soft:#FBE2E8;
+  --sage-soft:#EDF1E3;
+  --sage-ink:#4F5D37;
+  --misty-soft:#EAEFF4;
+  --rule:#F3EAD8;
+  --display:"Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --body:"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --shadow:0 2px 6px rgba(45,58,71,.06), 0 10px 26px rgba(45,58,71,.09);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#1F2933;
+    --paper:#2D3A47;
+    --ink:#FFF7E6;
+    --muted:#A9B7C6;
+    --line:#3E4E5E;
+    --accent:#F7C8D3;
+    --accent-soft:#4A343B;
+    --flag:#D9868F;
+    --flag-soft:#4B3138;
+    --sage-soft:#343E32;
+    --sage-ink:#C8D5AA;
+    --misty-soft:#354352;
+    --rule:#364453;
+    --shadow:0 2px 6px rgba(0,0,0,.28), 0 12px 28px rgba(0,0,0,.36);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#1F2933;
+  --paper:#2D3A47;
+  --ink:#FFF7E6;
+  --muted:#A9B7C6;
+  --line:#3E4E5E;
+  --accent:#F7C8D3;
+  --accent-soft:#4A343B;
+  --flag:#D9868F;
+  --flag-soft:#4B3138;
+  --sage-soft:#343E32;
+  --sage-ink:#C8D5AA;
+  --misty-soft:#354352;
+  --rule:#364453;
+  --shadow:0 2px 6px rgba(0,0,0,.28), 0 12px 28px rgba(0,0,0,.36);
+  color-scheme: dark;
+}
+
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { margin:0; padding:0; min-height:100%; }
+body {
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-text-size-adjust:100%;
+  overscroll-behavior-y:none;
+  overflow-x:hidden;
+  padding-top:max(16px, env(safe-area-inset-top, 0px));
+  padding-bottom:max(24px, env(safe-area-inset-bottom, 0px));
+  padding-left:max(14px, env(safe-area-inset-left, 0px));
+  padding-right:max(14px, env(safe-area-inset-right, 0px));
+  transition:background .25s ease, color .25s ease;
+}
+[hidden] { display:none !important; }
+button {
+  font:inherit;
+  color:inherit;
+  cursor:pointer;
+  touch-action:manipulation;
+  user-select:none;
+  -webkit-user-select:none;
+}
+button:focus-visible, .folder:focus-visible, .card:focus-visible {
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+.wrap { max-width:760px; margin:0 auto; }
+
+/* Ana ekran */
+header.top {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+h1 {
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(24px, 6vw, 30px);
+  letter-spacing:-.02em;
+  margin:0;
+  line-height:1.15;
+}
+.sub { color:var(--muted); margin:4px 0 0; font-size:13px; }
+.icon-btn {
+  flex:none;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  box-shadow:0 1px 3px rgba(45,58,71,.06);
+  transition:transform .15s, border-color .2s;
+}
+.icon-btn:active { transform:scale(.94); }
+
+.search-box {
+  margin-top:14px;
+  position:relative;
+}
+.search-box input {
+  width:100%;
+  height:44px;
+  border-radius:14px;
+  border:1px solid var(--line);
+  background:var(--paper);
+  color:var(--ink);
+  font:inherit;
+  font-size:16px;
+  padding:0 40px 0 14px;
+  outline:none;
+  transition:border-color .2s, box-shadow .2s;
+}
+.search-box input::placeholder { color:var(--muted); }
+.search-box input:focus {
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px var(--flag-soft);
+}
+.search-clear {
+  position:absolute;
+  right:6px;
+  top:50%;
+  transform:translateY(-50%);
+  width:32px;
+  height:32px;
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  font-size:18px;
+  display:grid;
+  place-items:center;
+}
+.search-results {
+  margin-top:10px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.s-item {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px 14px;
+  text-align:left;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.s-item .s-en { font-family:var(--display); font-weight:700; font-size:16px; }
+.s-item .s-tr { color:var(--accent); font-weight:600; font-size:14px; text-align:right; }
+.s-item .s-meta { color:var(--muted); font-size:12px; margin-top:2px; }
+
+/* Klasörler */
+.section-title {
+  font-family:var(--display);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--muted);
+  margin:20px 0 8px;
+  font-weight:700;
+}
+.shelf {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));
+  gap:12px;
+}
+.folder {
+  position:relative;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:4px 14px 14px 14px;
+  padding:18px 15px 14px;
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  box-shadow:var(--shadow);
+  margin-top:11px;
+  transition:transform .18s ease, border-color .2s ease;
+}
+.folder::before {
+  content:"";
+  position:absolute;
+  left:-1px;
+  top:-12px;
+  width:42%;
+  height:12px;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-bottom:none;
+  border-radius:8px 8px 0 0;
+}
+.folder:active { transform:scale(.97); }
+@media (hover:hover) { .folder:hover { transform:translateY(-2px); border-color:var(--misty); } }
+.folder .eyebrow { font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--sage-ink); font-weight:600; }
+.folder .name { font-family:var(--display); font-weight:700; font-size:20px; line-height:1.15; }
+.folder .meta { font-size:13px; color:var(--muted); }
+.folder .sections-meta {
+  font-size:12px;
+  color:var(--muted);
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  line-height:1.35;
+  margin-top:2px;
+}
+.folder.flagged { border-color:var(--blush); }
+.folder.flagged::before { border-color:var(--blush); background:var(--flag-soft); }
+.folder.flagged .name { color:var(--flag); }
+.folder.flagged .eyebrow { color:var(--flag); }
+.folder.flagged .bang {
+  position:absolute;
+  right:12px;
+  top:12px;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  background:var(--flag-soft);
+  color:var(--flag);
+  display:grid;
+  place-items:center;
+  font-family:var(--display);
+  font-weight:800;
+  font-size:17px;
+}
+.folder[disabled] { opacity:.65; cursor:default; }
+.folder[disabled]:active { transform:none; }
+
+/* Çalışma ekranı */
+#study {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-height:calc(100dvh - max(16px, env(safe-area-inset-top, 0px)) - max(24px, env(safe-area-inset-bottom, 0px)));
+}
+.bar {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.back {
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:8px 14px;
+  font-weight:600;
+  font-size:14px;
+  min-height:40px;
+}
+.study-title {
+  font-family:var(--display);
+  font-weight:700;
+  font-size:20px;
+  margin:0;
+  flex:1;
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* Yatay kaydırılabilir çip şeridi */
+.chips {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  padding-bottom:2px;
+  margin-inline:-14px;
+  padding-inline:14px;
+}
+.chips::-webkit-scrollbar { display:none; }
+.chip {
+  flex:none;
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:999px;
+  padding:7px 13px;
+  font-size:13px;
+  font-weight:500;
+  white-space:nowrap;
+  transition:background .18s, border-color .18s, color .18s;
+}
+.chip[aria-pressed="true"] {
+  background:var(--rosewood);
+  border-color:var(--rosewood);
+  color:#FFF7E6;
+}
+
+.progress {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:13px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.track { flex:1; height:6px; background:var(--misty-soft); border-radius:999px; overflow:hidden; }
+.fill { height:100%; background:var(--sage); width:0; border-radius:999px; transition:width .3s cubic-bezier(.22,1,.36,1); }
+
+/* Kart sahnesi + Kayma animasyonu */
+#cardArea {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  overflow:hidden;
+  margin-inline:-14px;
+  padding:14px 14px 20px;
+}
+.stage {
+  position:relative;
+  width:100%;
+  perspective:1400px;
+  -webkit-perspective:1400px;
+  touch-action:pan-y;
+  will-change:transform, opacity;
+  transform:translate3d(0,0,0) rotate(0deg);
+  opacity:1;
+}
+.stage.snap-back {
+  transition:transform .34s cubic-bezier(.22,1,.36,1), opacity .26s ease;
+}
+.stage.slide-out-left {
+  transition:transform .22s cubic-bezier(.4,0,1,1), opacity .2s ease;
+  transform:translate3d(-112%, 0, 0) rotate(-6deg);
+  opacity:0;
+}
+.stage.slide-out-right {
+  transition:transform .22s cubic-bezier(.4,0,1,1), opacity .2s ease;
+  transform:translate3d(112%, 0, 0) rotate(6deg);
+  opacity:0;
+}
+.stage.enter-from-right {
+  animation:cardEnterRight .34s cubic-bezier(.22,1,.36,1) both;
+}
+.stage.enter-from-left {
+  animation:cardEnterLeft .34s cubic-bezier(.22,1,.36,1) both;
+}
+@keyframes cardEnterRight {
+  0% { transform:translate3d(68%, 0, 0) scale(.96) rotate(3deg); opacity:0; }
+  100% { transform:translate3d(0, 0, 0) scale(1) rotate(0deg); opacity:1; }
+}
+@keyframes cardEnterLeft {
+  0% { transform:translate3d(-68%, 0, 0) scale(.96) rotate(-3deg); opacity:0; }
+  100% { transform:translate3d(0, 0, 0) scale(1) rotate(0deg); opacity:1; }
+}
+
+.card {
+  position:relative;
+  width:100%;
+  height:clamp(310px, 50dvh, 420px);
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+  transition:transform .48s cubic-bezier(.3,.7,.2,1);
+  cursor:pointer;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.card.flipped {
+  transform:rotateY(180deg);
+  -webkit-transform:rotateY(180deg);
+}
+.face {
+  position:absolute;
+  inset:0;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  background:var(--paper);
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+.front-face {
+  transform:rotateY(0deg) translateZ(1px);
+  -webkit-transform:rotateY(0deg) translateZ(1px);
+}
+.back-face {
+  transform:rotateY(180deg) translateZ(1px);
+  -webkit-transform:rotateY(180deg) translateZ(1px);
+}
+/* Dizin kartı çizgileri */
+.face::after {
+  content:"";
+  position:absolute;
+  inset:58px 0 0;
+  pointer-events:none;
+  background:repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px);
+  opacity:.9;
+}
+.face::before {
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:57px;
+  height:2px;
+  background:var(--blush);
+  opacity:.85;
+}
+.face-inner {
+  position:relative;
+  z-index:1;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  padding:18px 20px;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.face-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  font-size:12px;
+  color:var(--muted);
+  min-height:24px;
+  padding-right:48px;
+  flex:none;
+}
+.pos {
+  font-style:italic;
+  background:var(--sage-soft);
+  color:var(--sage-ink);
+  padding:2px 10px;
+  border-radius:999px;
+  font-weight:600;
+}
+.front-word {
+  flex:1;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  font-family:var(--display);
+  font-weight:700;
+  font-size:clamp(26px, 7vw, 42px);
+  line-height:1.15;
+  letter-spacing:-.015em;
+  padding:12px 4px;
+  word-break:break-word;
+}
+.hint {
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+  flex:none;
+  padding-top:4px;
+}
+.tr {
+  font-family:var(--display);
+  font-weight:800;
+  font-size:clamp(24px, 6.5vw, 38px);
+  color:var(--accent);
+  margin:18px 0 6px;
+  line-height:1.15;
+  word-break:break-word;
+}
+.en-small { font-size:14px; color:var(--muted); margin-bottom:12px; font-weight:500; }
+.ex-label {
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--sage-ink);
+  font-weight:700;
+}
+.ex {
+  font-size:clamp(15px, 4vw, 18px);
+  line-height:1.6;
+  margin-top:4px;
+}
+.ex mark {
+  background:var(--flag-soft);
+  color:inherit;
+  padding:1px 4px;
+  border-radius:5px;
+}
+
+.flagbtn {
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:2px solid var(--line);
+  background:var(--paper);
+  font-family:var(--display);
+  font-weight:800;
+  font-size:21px;
+  color:var(--muted);
+  display:grid;
+  place-items:center;
+  position:absolute;
+  right:12px;
+  top:10px;
+  z-index:10;
+  transition:transform .15s, background .18s, border-color .18s, color .18s;
+}
+.flagbtn[aria-pressed="true"] { background:var(--rosewood); border-color:var(--rosewood); color:#FFF7E6; }
+.flagbtn:active { transform:scale(.9); }
+
+/* Başparmak dostu alt kontroller */
+.controls {
+  display:grid;
+  grid-template-columns:56px 1fr 56px;
+  gap:10px;
+  align-items:center;
+  padding-top:2px;
+}
+.ctl {
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:16px;
+  min-height:50px;
+  padding:10px 14px;
+  font-weight:600;
+  font-size:16px;
+  display:grid;
+  place-items:center;
+  transition:transform .14s, background .18s, border-color .18s;
+}
+.ctl:active { transform:scale(.96); }
+.ctl.primary { background:var(--rosewood); color:#FFF7E6; border-color:var(--rosewood); }
+.sub-controls {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+.mini-ctl {
+  border:1px solid var(--line);
+  background:var(--paper);
+  border-radius:999px;
+  padding:8px 16px;
+  font-size:13px;
+  font-weight:600;
+  min-height:38px;
+  transition:background .18s, border-color .18s, color .18s;
+}
+.mini-ctl.on { background:var(--flag-soft); border-color:var(--rosewood); color:var(--accent); }
+
+.empty {
+  background:var(--paper);
+  border:1px dashed var(--misty);
+  border-radius:18px;
+  padding:40px 20px;
+  text-align:center;
+  color:var(--muted);
+}
+.empty b { display:block; font-family:var(--display); font-size:20px; color:var(--ink); margin-bottom:6px; }
+.empty .big { font-family:var(--display); font-weight:800; font-size:40px; color:var(--flag); }
+.kbd { font-size:12px; color:var(--muted); text-align:center; margin:4px 0 0; }
+.kbd kbd {
+  font-family:var(--body);
+  border:1px solid var(--line);
+  border-bottom-width:2px;
+  border-radius:5px;
+  padding:0 5px;
+  background:var(--paper);
+}
+.swipe-hint {
+  display:none;
+  font-size:12px;
+  color:var(--muted);
+  text-align:center;
+  margin:2px 0 0;
+}
+
+@media (max-width:560px) {
+  .shelf { grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+  #special.shelf { grid-template-columns:1fr; }
+  .folder { padding:15px 12px 12px; }
+  .folder .name { font-size:18px; }
+  .kbd { display:none; }
+  .swipe-hint { display:block; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .card, .folder, .fill, .stage { transition:none !important; animation:none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <section id="home">
+    <header class="top">
+      <div>
+        <h1>Kelime kartları</h1>
+        <p class="sub" id="homeSub">P4-F 2026–2027 · Testable Vocabulary</p>
+      </div>
+      <button class="icon-btn" id="themeBtn" aria-label="Temayı değiştir" title="Temayı değiştir">☾</button>
+    </header>
+
+    <div class="search-box">
+      <input type="search" id="searchInput" placeholder="Kelime veya Türkçe anlam ara..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+      <button class="search-clear" id="searchClear" hidden aria-label="Aramayı temizle">×</button>
+    </div>
+    <div id="searchResults" class="search-results" hidden></div>
+
+    <div id="homeLists">
+      <p class="section-title">İşaretlediklerin</p>
+      <div class="shelf" id="special"></div>
+      <p class="section-title">Haftalar (Week 1 – Week 13)</p>
+      <div class="shelf" id="weeks"></div>
+    </div>
+  </section>
+
+  <section id="study" hidden>
+    <div class="bar">
+      <button class="back" id="backBtn">← Klasörler</button>
+      <h2 class="study-title" id="studyTitle"></h2>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="progress">
+      <span id="count">1 / 1</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <div id="cardArea"></div>
+    <div id="controlsWrap">
+      <div class="controls">
+        <button class="ctl" id="prevBtn" aria-label="Önceki kart">←</button>
+        <button class="ctl primary" id="flipBtn">Kartı Çevir</button>
+        <button class="ctl" id="nextBtn" aria-label="Sonraki kart">→</button>
+      </div>
+      <div class="sub-controls" style="margin-top:10px">
+        <button class="mini-ctl" id="shuffleBtn" aria-pressed="false">Karıştır</button>
+        <button class="mini-ctl" id="flagTextBtn" aria-pressed="false">! Ünlemle</button>
+      </div>
+    </div>
+    <p class="swipe-hint">Dokun: çevir · Sola/sağa kaydır: kart değiştir</p>
+    <p class="kbd"><kbd>Boşluk</kbd> çevir · <kbd>←</kbd> <kbd>→</kbd> gez · <kbd>!</kbd> veya <kbd>F</kbd> ünlemle</p>
+  </section>
+</div>
+
+<script>
+const WEEKS = [{"id":"w1","name":"Week 1","sections":[{"id":"u1a","name":"Insight B2 · Unit 1A","words":[["commitment","n","bağlılık","Her commitment to the team never faded, even during tough seasons."],["defeat","v","yenmek","They managed to defeat the defending champions in the final minute."],["determination","n","kararlılık","With enough determination, you can finish any difficult course."],["disappointment","n","hayal kırıklığı","Losing the scholarship was a huge disappointment for him."],["get over","phr v","atlatmak","It took her several months to get over the injury."],["ingenuity","n","yaratıcılık","Solving the water shortage required great technical ingenuity."],["innovative","adj","yenilikçi","The company launched an innovative battery that charges in five minutes."],["obstacle","n","engel","Lack of funding was the biggest obstacle to opening the lab."],["optimism","n","iyimserlik","Her optimism kept everyone hopeful during the crisis."],["overcome","v","aşmak","He worked hard to overcome his fear of public speaking."],["revolutionary","adj","devrimsel","The smartphone was a revolutionary invention in communication."],["tolerance","n","hoşgörü","Living in a diverse city teaches respect and tolerance."],["face up to","phr v","yüzleşmek","You need to face up to your mistakes instead of hiding them."],["benefit","n","fayda","Regular exercise has a clear benefit for both body and mind."],["single-mindedness","n","azim","Her single-mindedness helped her win the national chess title."]]},{"id":"u1b","name":"Insight B2 · Unit 1B","words":[["child labour","n","çocuk işçiliği","Strict laws are needed to end child labour in factories."],["peer pressure","n","akran baskısı","Many teenagers start smoking because of peer pressure."],["poverty","n","yoksulluk","Access to education is one of the best ways to reduce poverty."],["stress","n","stres","Exam week always brings a lot of stress to university students."],["social media pressure","n","sosyal medya baskısı","Constant comparison online creates unhealthy social media pressure."]]},{"id":"u1c","name":"Insight B2 · Unit 1C","words":[["courage","n","cesaret","It takes courage to speak out when everyone else stays silent."],["self-assurance","n","özgüven","She walked onto the stage with calm self-assurance."],["self-control","n","özdenetim","He showed remarkable self-control and refused to shout back."],["self-defence","n","meşru müdafaa","She took martial arts classes to learn basic self-defence."],["self-interest","n","çıkarcılık","He only supported the deal out of pure self-interest."],["self-obsession","n","bencillik","His self-obsession made it hard for him to listen to friends."],["self-preservation","n","kendini koruma","Stepping back from danger is a basic instinct of self-preservation."],["self-sacrifice","n","fedakarlık","Parents often make acts of self-sacrifice for their children."],["selflessness","n","özveri","Volunteers are admired for their kindness and selflessness."]]},{"id":"ve1","name":"Vocabulary Extra 1","words":[["admiration","n","hayranlık","I have great admiration for nurses who work night shifts."],["belief","n","inanç","Her strong belief in fairness guided every decision she made."],["cause","n","dava","Thousands of people marched to support the environmental cause."],["compassionate","adj","şefkatli","A compassionate doctor listens carefully to every patient."],["courageous","adj","cesur","The courageous firefighter rescued two children from the smoke."],["dedicated","adj","adanmış","She is a dedicated teacher who stays late to help students."],["dedication","n","adanmışlık","Reaching the Olympics requires years of daily dedication."],["dignified","adj","onurlu","He remained calm and dignified even after losing the election."],["dignity","n","onur","Every human being deserves to be treated with dignity."],["humble","adj","mütevazı","Despite winning the Nobel Prize, he remained completely humble."],["humility","n","tevazu","She accepted the award with warmth and humility."],["icon","n","simge","Marie Curie became an icon for women in science."],["motivation","n","motivasyon","Clear goals increase your motivation to study every day."],["persistence","n","ısrar","Her persistence finally paid off when her paper was published."],["persistent","adj","ısrarcı","He was persistent and applied three times until he got the job."],["principle","n","ilke","She refused the bribe as a matter of principle."],["resourceful","adj","becerikli","The resourceful camper built a shelter using only branches."],["resourcefulness","n","beceriklilik","Fixing the engine with simple tools showed his resourcefulness."],["willingness","n","isteklilik","Her willingness to learn impressed the entire engineering team."],["ambition","n","hırs","His main ambition is to become a respected architect."],["compassion","n","merhamet","The charity treats homeless animals with genuine compassion."],["role model","n","rol model","My older sister has always been a great role model for me."],["inspiration","n","ilham","Nature was the biggest inspiration for her new paintings."],["inspirational","adj","ilham verici","The coach gave an inspirational speech before the match."],["determined","adj","kararlı","She is determined to finish the marathon under four hours."],["willing","adj","istekli","He is always willing to help his classmates with math."]]},{"id":"ct1","name":"Contemporary Topics 3 · Unit 1","words":[["attitude","n","tutum","A positive attitude makes teamwork much more enjoyable."],["constantly","adv","sürekli","Language is constantly changing as new slang appears."],["construct","v","inşa etmek","Writers construct believable worlds through small details."],["evolving","adj","gelişen","Artificial intelligence is a rapidly evolving field."],["expanding","adj","genişleyen","The city has a fast-expanding metro network."],["identity","n","kimlik","Music and language play a huge role in cultural identity."],["inevitable","adj","kaçınılmaz","With so many cars on the road, traffic jams are inevitable."],["phenomenon","n","olgu","Viral short videos have become a global cultural phenomenon."],["reinforce","v","pekiştirmek","Practising every day will reinforce what you learn in class."],["widespread","adj","yaygın","Remote work became widespread after the pandemic."],["adapt to","v","uyum sağlamak","New students usually adapt to campus life within a month."],["breed in","v","doğurmak","Poor communication can breed distrust in a workplace."],["be the focus of","phr","odağı olmak","Climate policy will be the focus of tomorrow's summit."],["be in tune with","phr","uyumlu olmak","Good designers stay in tune with what users actually need."],["be associated with","phr","ilişkilendirilmek","High sugar intake is associated with serious health risks."],["be exclusive to","phr","özgü olmak","This discount is exclusive to university students."],["(be) (an) expert(s) in","phr","uzmanı olmak","She is an expert in renewable energy systems."],["integration into","n+prep","entegrasyon","Language classes speed up integration into a new society."],["be made distinct by","phr","ayırt edilmek","The region is made distinct by its spicy traditional dishes."]]}]},{"id":"w2","name":"Week 2","sections":[{"id":"u1gs","name":"Insight B2 · Unit 1 Global Skills","words":[["mute","v","sessize almak","I had to mute the group chat while studying for my exam."],["tag","v","etiketlemek","Don't forget to tag me in the photos from our trip."],["troll","v","trollemek","Anonymous accounts tried to troll her in the comment section."],["repost","v","yeniden paylaşmak","He decided to repost the article so his followers could read it."],["humble-bragging","n","alçakgönüllü böbürlenme","Complaining about how heavy your trophies are is classic humble-bragging."]]},{"id":"ct2","name":"Contemporary Topics 3 · Unit 2","words":[["alert","adj","uyanık","A short cup of coffee keeps me alert during morning lectures."],["aptitude","n","yatkınlık","She showed an early aptitude for mathematics and physics."],["devoted","adj","bağlı","He is a devoted fan who never misses a single home game."],["exhibit","v","sergilemek","Young children often exhibit remarkable curiosity about nature."],["imagination","n","hayal gücü","Writing science fiction demands a vivid imagination."],["inconsistency","n","tutarsızlık","The detective noticed an inconsistency in the witness's story."],["motivation","n","motivasyon","Intrinsic motivation lasts longer than external rewards."],["predominant","adj","baskın","Blue is the predominant colour in the artist's early paintings."],["strategy","n","strateji","Our team changed its strategy during the second half."],["underlying","adj","altta yatan","Doctors must treat the underlying cause, not just the fever."],["(to be) idealistic","adj","idealist","Many young graduates are idealistic and want to change the world."],["(to make) prediction(s)","n","tahmin","Meteorologists make predictions using satellite weather data."]]},{"id":"r1","name":"Reading 1 · Finishing School","words":[["approval","n","onay","The project cannot start without the director's approval."],["emerge","v","ortaya çıkmak","New careers continue to emerge as technology develops."],["rival","n","rakip","The two tech firms have been fierce rivals for a decade."],["appealing","adj","çekici","The idea of a four-day workweek sounds very appealing."],["equity","n","hakkaniyet","Good education systems aim for equity across all income groups."],["assessment","n","değerlendirme","Final grades are based on continuous assessment, not one test."],["outperform","v","geride bırakmak","Smaller startups sometimes outperform giant corporations."],["adopt","v","benimsemek","Several schools decided to adopt the new reading curriculum."]]},{"id":"ws1","name":"Essential Vocab · Worksheet 1","words":[["reluctant","adj","isteksiz","He was reluctant to admit that he had lost the keys."],["pose","v","oluşturmak","Melting glaciers pose a serious threat to coastal towns."],["persistence","n","azim","Mastering a foreign language takes patience and persistence."],["intrinsic","adj","içsel","Reading for pure joy is an example of intrinsic reward."],["extrinsic","adj","dışsal","Bonuses and grades are forms of extrinsic motivation."],["conceive","v","tasarlamak","It is hard to conceive how huge the universe really is."],["assemble","v","birleştirmek","It took two hours to assemble the new bookshelf."],["accommodate","v","ağırlamak","The auditorium can accommodate over five hundred guests."],["supplementary","adj","ek","The professor shared supplementary videos for extra practice."],["suspend","v","askıya almak","The referee had to suspend the match because of heavy hail."]]}]},{"id":"w3","name":"Week 3","sections":[{"id":"u2a","name":"Insight B2 · Unit 2A","words":[["impact","n","etki","Tourism had a major impact on the small island's economy."],["inevitably","adv","kaçınılmaz olarak","Ignoring repairs will inevitably lead to higher costs later."],["knowledge (of)","n","bilgi","She has an impressive knowledge of ancient history."],["remote","adj","uzak","They spent the summer in a remote mountain village."],["respect (for)","n","saygı","We should have deep respect for local traditions."],["responsibility (for)","n","sorumluluk","He took full responsibility for the lab accident."],["sense (of)","n","duygu","Finishing the project gave everyone a strong sense of pride."],["significant","adj","önemli","There has been a significant drop in air pollution this year."],["subsistence (lifestyle)","n","geçimlik","Many tribes still rely on a subsistence lifestyle of farming."],["unbearable","adj","dayanılmaz","The heat inside the tent became unbearable by noon."],["understanding (of)","n","anlayış","Travel gives you a deeper understanding of other cultures."],["handful (of)","n","bir avuç","Only a handful of students attended the optional seminar."],["harsh","adj","sert","Polar bears are adapted to survive harsh winter winds."],["demand (for)","v","talep","The demand for electric cars has risen sharply."],["benefit (of)","n","fayda","One clear benefit of cycling is saving money on fuel."]]},{"id":"u2c","name":"Insight B2 · Unit 2C","words":[["abandoned","adj","terk edilmiş","They explored an abandoned railway station outside town."],["attractive","adj","çekici","The old town square looks very attractive at sunset."],["efficient","adj","verimli","Modern solar panels are far more efficient than earlier ones."],["inhabited","adj","yerleşik","Only three of the seven islands are permanently inhabited."],["neglected","adj","ihmal edilmiş","The neglected park was overgrown with tall weeds."],["demolish","v","yıkmak","The city plans to demolish the unsafe factory next month."],["inadequate","adj","yetersiz","The shelter's heating system was inadequate for freezing nights."],["squatter","n","işgalci","Several squatters moved into the empty warehouse."],["pointless","adj","anlamsız","Arguing over a spilled cup of coffee is completely pointless."],["run-down","adj","bakımsız","They bought a run-down cottage and fixed every room."],["thriving","adj","gelişen","The harbour district is now a thriving hub for cafes."],["totally","adv","tamamen","I totally agree with your plan to redesign the website."],["unappealing","adj","itici","Grey concrete blocks made the street look cold and unappealing."],["wasteful","adj","savurgan","Leaving lights on in empty classrooms is very wasteful."],["worthwhile","adj","değer","Volunteering at the animal shelter was a worthwhile experience."],["declining","adj","gerileyen","The town struggled with a declining population for decades."],["renovated","adj","yenilenmiş","The newly renovated museum opened its doors last Friday."]]},{"id":"u2d","name":"Insight B2 · Unit 2D","words":[["advisable","adj","tavsiye edilir","It is advisable to book ferry tickets in advance during summer."],["amicable","adj","dostane","The neighbours reached an amicable agreement about the fence."],["audible","adj","duyulabilir","Her whisper was barely audible over the loud music."],["collectible","adj","koleksiyonluk","First-edition comic books are highly collectible today."],["considerable","adj","kayda değer","Building the bridge took a considerable amount of steel."],["destroy","v","yok etmek","Wildfires can destroy thousands of acres of forest in hours."],["edible","adj","yenilebilir","Be sure the wild mushrooms are edible before picking them."],["eligible","adj","uygun","Students with high grades are eligible for the grant."],["inaccessible","adj","ulaşılmaz","Heavy snow made the mountain pass inaccessible all winter."],["incomprehensible","adj","anlaşılmaz","His messy handwriting was completely incomprehensible to me."],["incredible","adj","inanılmaz","The view from the top of the cliff was truly incredible."],["unacceptable","adj","kabul edilemez","Cheating on a final exam is completely unacceptable."],["valuable","adj","değerli","The internship gave her valuable hands-on experience."],["visible","adj","görünür","On a clear morning, the islands are visible from the shore."],["navigable","adj","geçilebilir","The wide river is navigable by large cargo ships."],["hopefully","adv","umarım","Hopefully, the rain will stop before the match begins."],["fashionable","adj","moda","Oversized jackets are very fashionable this season."]]},{"id":"ve2","name":"Vocabulary Extra 2","words":[["bay","n","koy","Small fishing boats were anchored in the quiet bay."],["boarded-up","adj","tahtayla kapalı","The street was lined with boarded-up shops after the closure."],["bus shelter","n","otobüs durağı","We waited inside the bus shelter until the storm passed."],["crumbling","adj","çöken","Tourists walked past the crumbling walls of the old castle."],["cycle path","n","bisiklet yolu","The city built a safe cycle path along the coastline."],["estuary","n","haliç","Hundreds of migratory birds feed in the muddy estuary."],["flourishing","adj","gelişen","The village has a flourishing market for local olive oil."],["glacier","n","buzul","Scientists measure how fast the glacier melts each summer."],["high-rise building","n","gökdelen","A new glass high-rise building dominates the skyline."],["industrial estate","n","sanayi bölgesi","Most delivery warehouses are located on the industrial estate."],["parking meter","n","parkmetre","She dropped two coins into the parking meter outside."],["peninsula","n","yarımada","The historic district sits on a narrow rocky peninsula."],["pond","n","gölet","Ducks were swimming peacefully across the park pond."],["prosperous","adj","müreffeh","Trade turned the small port into a prosperous city."],["refurbished","adj","yenilenmiş","He bought a refurbished laptop to save money for college."],["road sign","n","trafik levhası","The faded road sign warned drivers about a sharp bend."],["robust","adj","sağlam","We need a robust bridge that can handle heavy winter storms."],["shabby","adj","köhne","The hotel looked shabby outside, though the rooms were clean."],["speed bump","n","hız kesici","Drivers slowed down for the speed bump near the school."],["stream","n","dere","Cold mountain water flowed through the narrow stream."],["summit","n","zirve","The climbers reached the snowy summit just after dawn."],["swamp","n","bataklık","Alligators and frogs thrive in the warm southern swamp."],["pedestrian walkway","n phrase","yaya geçidi","Cars are banned from the central pedestrian walkway."],["derelict","adj","metruk","They turned a derelict factory into an art gallery."],["mountain range","n","sıradağlar","A vast mountain range separates the two countries."],["ridge","n","sırt","Hikers followed the narrow ridge between the two peaks."],["pine forest","n","çam ormanı","The fresh scent of the pine forest filled the morning air."],["prairie","n","çayır","Golden grass stretched across the flat prairie for miles."]]},{"id":"ct3","name":"Contemporary Topics 3 · Unit 3","words":[["access","v","erişmek","Students can access the library database from home."],["business capital","n","sermaye","The founders raised business capital to open their workshop."],["contribute","v","katkıda bulunmak","Every team member must contribute ideas during the meeting."],["generate","v","üretmek","Wind turbines generate clean electricity for the whole town."],["indicate","v","göstermek","Recent surveys indicate that more people prefer rail travel."],["influence","v","etkilemek","Online reviews strongly influence what shoppers choose to buy."],["investment","n","yatırım","Buying good tools is a smart long-term investment."],["obtain","v","elde etmek","You must obtain a permit before filming in the park."],["potential","n","potansiyel","This young striker has the potential to play internationally."],["robust","adj","güçlü","The economy showed robust growth throughout the quarter."],["be influenced by","phr","etkilenmek","Her architectural style was influenced by Japanese minimalism."],["need for sth","phr","ihtiyaç","There is an urgent need for affordable student housing."],["keep up-to-date with","phr","güncel kalmak","Engineers must keep up-to-date with new software tools."],["the power of sth","phr","gücü","Never underestimate the power of consistent daily practice."],["be involved in","phr","dahil olmak","She is involved in two volunteer groups on campus."],["aim to","v","amaçlamak","We aim to finish the prototype before Friday afternoon."],["be vital for","phr","hayati olmak","Good sleep is vital for memory and muscle recovery."],["be encouraged to","phr","teşvik edilmek","Freshmen are encouraged to join at least one lab group."],["be supported by","phr","desteklenmek","Every claim in your essay should be supported by evidence."],["interact with","v","etkileşime geçmek","The sensor allows the robot to interact with its environment."],["venture","n","girişim","Launching a coffee roastery was their first business venture."]]},{"id":"r3","name":"Reading 3 · Mysterious Lines","words":[["make up","phr v","oluşturmak","Women make up nearly half of the engineering class."],["propose","v","önermek","Researchers proposed a new theory about the desert lines."],["challenge","v","sorgulamak","New fossils often challenge older ideas about evolution."],["coincide (with)","v","çakışmak","The festival will coincide with our spring holiday."],["convincing","adj","ikna edici","She presented a convincing argument backed by clear charts."],["credible","adj","güvenilir","Always cite credible sources in your academic reports."],["utilize","v","kullanmak","Ancient builders learned to utilize rainwater for farming."]]}]},{"id":"w4","name":"Week 4","sections":[{"id":"u3a","name":"Insight B2 · Unit 3A","words":[["antique","adj","antika","She found an antique brass compass at the flea market."],["appealing","adj","cazip","Warm lighting makes the small cafe look very appealing."],["belongings","n","eşyalar","Please check that you have all your belongings before leaving."],["bin","v","çöpe atmak","I decided to bin all my broken chargers and old cables."],["bustling","adj","hareketli","The bustling street market was packed with shoppers."],["chaotic","adj","kaotik","The kitchen got chaotic right before the dinner guests arrived."],["clear out","phr v","boşaltmak","We spent Sunday clearing out the dusty storage room."],["heap of","n","yığın","There was a huge heap of laundry waiting on the chair."],["help out","phr v","yardım etmek","Friends came over to help out with moving the furniture."],["hoard","v","istiflemek","My uncle likes to hoard old newspapers in the attic."],["junk","n","hurda","We cleared three boxes of useless junk from the garage."],["lived-in","adj","yaşanmış","Their cosy living room had a warm, lived-in feel."],["opt out","phr v","vazgeçmek","You can opt out of promotional emails at any time."],["spread out","phr v","yaymak","She spread out her notes across the whole library desk."],["stressful","adj","stresli","Moving to a new apartment can be a stressful process."],["throw out","phr v","atmak","Don't throw out that receipt; we might need it later."],["wear out","phr v","eskimek","Running every day will wear out your sneakers quickly."],["drop out of","phr v","bırakmak","He almost dropped out of college before changing his major."],["pick out","phr v","seçmek","She helped me pick out a dark jacket for the party."],["reach out to","phr v","ulaşmak","Feel free to reach out to me if you get stuck on the code."],["run out of","phr v","tükenmek","We ran out of milk, so I drank my coffee black."],["spill out of","phr v","taşmak","Clothes were spilling out of the overstuffed suitcase."],["take out","phr v","çıkarmak","It's your turn to take out the recycling tonight."],["sort out","phr v","düzenlemek","I need an afternoon to sort out my desktop folders."],["heaps of","n phrase","yığınla","Don't rush—we still have heaps of time before the train."],["stacks of","n phrase","deste deste","There were stacks of textbooks piled next to his bed."],["piles of","n phrase","yığınlarca","Piles of autumn leaves covered the entire sidewalk."],["mountains of","n phrase","dağlar kadar","She returned from holiday to face mountains of emails."],["loads of","n phrase","bir sürü","There are loads of great cafes near the ferry terminal."],["stuff","n","eşya","Pack all your gym stuff the night before so you don't forget."],["object","n","nesne","The museum displays everyday objects from Roman homes."],["product","n","ürün","Always check the ingredients before buying a skincare product."],["possession","n","mülk","His grandfather's watch is his most treasured possession."],["belonging","n","aidiyet","Joining a club gives students a strong sense of belonging."],["clutter","n","dağınıklık","Removing clutter from your desk helps you focus better."],["trash","n","çöp","Please toss the empty wrappers into the trash."],["throw away","phr v","çöpe atmak","We should repair old electronics instead of throwing them away."],["get rid of","phr v","kurtulmak","He sold his old monitor to get rid of extra clutter."],["rubbish","n","çöp","The council collects household rubbish every Tuesday morning."]]},{"id":"u3c","name":"Insight B2 · Unit 3C","words":[["contemporary","adj","çağdaş","The gallery specializes in contemporary Turkish sculpture."],["controversial","adj","tartışmalı","The modern glass statue sparked a controversial public debate."],["copper","n/adj","bakır","Copper wires are widely used because they conduct electricity well."],["dated","adj","modası geçmiş","The website's design looked dated compared to newer apps."],["decaying","adj","çürüyen","Moss grew across the decaying wooden pier by the lake."],["delicate","adj","narin","Handle the delicate porcelain teacup with both hands."],["discarded","adj","atılmış","The artist creates sculptures out of discarded bicycle parts."],["huge","adj","devasa","A huge crowd gathered in front of the main stage."],["paper","n/adj","kağıt","Origami turns a flat sheet of paper into complex shapes."],["plastic","adj","plastik","Many cafes have replaced plastic straws with metal ones."],["rusty","adj","paslı","The rusty iron gate creaked loudly when we pushed it open."],["scrap","n/adj","hurda","He welded pieces of scrap metal into a robot figure."],["smooth","adj","pürüzsüz","Sanding the wood gave the table a smooth finish."],["stunning","adj","çarpıcı","The sunset painted a stunning orange glow across the sea."],["tangled","adj","dolaşık","It took ten minutes to untie the tangled earphones."],["tiny","adj","minik","A tiny screw fell off the back of my watch."],["abstract","adj","soyut","The lobby wall features a colourful abstract painting."],["cooking","n/adj","pişirme","Olive oil is the main cooking fat in Mediterranean dishes."],["bronze","n/adj","bronz","A large bronze statue stands in the middle of the square."],["ceramic","adj","seramik","She made a handmade ceramic mug in pottery class."],["wooden","adj","ahşap","They ate dinner around a long wooden farmhouse table."],["antique","adj/n","antika","The shop sells rare antiques from the nineteenth century."],["colourful","adj","renkli","Colourful umbrellas hung above the narrow street."],["circular","adj","dairesel","The theatre has a circular stage surrounded by seats."],["interesting","adj","ilginç","The guide shared an interesting story about the palace."],["troubling","adj","endişe verici","The report revealed troubling levels of plastic in the ocean."],["witty","adj","nükteli","Her witty remark made the entire lecture hall laugh."],["mobile","n","mobil heykel","A delicate metal mobile spun gently above the baby's crib."],["aluminium","n/adj","alüminyum","Bicycle frames are often made of lightweight aluminium."],["enormous","adj","kocaman","An enormous cargo ship passed slowly through the strait."],["colossal","adj","devasa","The ancient builders carved a colossal head out of stone."],["old","adj","eski","We found an old black-and-white photograph inside the book."],["historic","adj","tarihi","Thousands of tourists walk through the historic bazaar daily."],["flat","adj","düz","Set the tripod on a flat surface so the shot stays level."],["towering","adj","yüksek","Towering cliffs rose straight up from the dark blue water."],["winding","adj","kıvrımlı","A winding mountain road led down toward the coast."],["electronic","adj","elektronik","Students tested the electronic circuit on a breadboard."]]},{"id":"u3d","name":"Insight B2 · Unit 3D","words":[["breathtaking","adj","nefes kesici","The view from the hot-air balloon was truly breathtaking."],["broad-minded","adj","açık görüşlü","Travelling alone helps you become more broad-minded."],["handmade","adj","el yapımı","She bought a handmade leather wallet at the craft market."],["highly respected","adj","saygın","He is a highly respected surgeon across the country."],["never-ending","adj","bitmek bilmeyen","Cleaning up after three puppies felt like a never-ending job."],["thought-provoking","adj","düşündürücü","The documentary raised several thought-provoking questions."],["well earned","adj","hak edilmiş","After finals week, we took a well-earned break by the sea."],["well known","adj","tanınmış","The street is well known for its second-hand bookshops."],["wide-ranging","adj","kapsamlı","The committee held wide-ranging talks on urban transport."]]},{"id":"ve3","name":"Vocabulary Extra 3","words":[["block of flats","n","apartman","They live on the fourth floor of a quiet block of flats."],["chest of drawers / dresser","n","şifonyer","I keep all my winter sweaters in the wooden chest of drawers."],["clothes peg","n","mandal","Use a clothes peg so the shirts don't blow off the line."],["cooker / stove","n","ocak","Make sure you turn off the cooker before leaving the kitchen."],["curtains / drapes","n","perde","She pulled the heavy curtains shut to block the streetlights."],["dustbin / trash can","n","çöp kutusu","Drop the apple core into the dustbin by the door."],["flat / apartment","n","daire","They rented a bright two-bedroom flat near the metro."],["helmet","n","kask","Always wear a helmet when riding a bike in city traffic."],["high street","n","ana cadde","Most big clothing brands have stores along the high street."],["jewels","n","mücevherler","The royal jewels are displayed behind thick bullet-proof glass."],["lift / elevator","n","asansör","The lift was out of order, so we climbed six flights of stairs."],["mask","n","maske","Archaeologists uncovered a golden funeral mask in the tomb."],["mummy","n","mumya","The Egyptian mummy drew the largest crowd in the museum."],["pavement","n","kaldırım","Cyclists should stay off the pavement and use the bike lane."],["pottery","n","çömlekçilik","The village is famous for its hand-painted red pottery."],["tablet","n","tablet","Ancient scribes wrote laws onto wet clay tablets."],["tap / faucet","n","musluk","Please close the tap tightly so it stops dripping."],["tea towel","n","mutfak havlusu","She dried the freshly washed glasses with a clean tea towel."],["torch / flashlight","n","el feneri","Bring a torch in case the power goes out at the campsite."],["vase","n","vazo","He placed the fresh sunflowers in a tall glass vase."],["weapon","n","silah","Iron spears were the primary weapon of the ancient army."],["sculpture","n","heykel","A marble sculpture of a horse stood inside the courtyard."],["statue","n","heykel","Tourists took selfies beside the famous statue in the square."],["closet","n","dolap","He hung his winter coat at the back of the closet."],["yard","n","bahçe","The children played football in the grassy back yard."],["rubbish / trash","n","çöp","Volunteers collected bags of rubbish from the beach."],["coins","n","bozuk para","Divers discovered hundreds of silver coins on the seabed."]]},{"id":"ct4","name":"Contemporary Topics 3 · Unit 4","words":[["acquire","v","edinmek","You acquire fluency fastest by speaking every single day."],["collaboration","n","işbirliği","The bridge was built through collaboration between three firms."],["daunting","adj","göz korkutucu","Writing a fifty-page thesis seemed daunting at first."],["diverse","adj","çeşitli","The festival attracts a diverse audience from forty countries."],["harmoniously","adv","uyum içinde","The two departments worked harmoniously to meet the deadline."],["intelligence","n","zeka","Emotional intelligence is just as important as test scores."],["navigate","v","yön bulmak","New students quickly learn to navigate the huge campus."],["occupation","n","meslek","Please write your name, age, and occupation on the form."],["prioritize","v","önceliklendirmek","When busy, prioritize the tasks with the earliest deadlines."],["be related to","phr","ilgili olmak","Poor sleep is often related to late-night screen time."],["be coined by","phr","türetilmek","The term cyberspace was coined by a science-fiction author."],["get along with","phr v","iyi geçinmek","Luckily, I get along really well with my lab partner."],["sensitivity to","phr","duyarlılık","Good leaders show sensitivity to cultural differences."],["depend on","v","bağlı olmak","Our picnic plans depend on tomorrow's weather forecast."],["take in","phr v","kavramak","There was too much new material to take in all at once."],["find out","phr v","öğrenmek","Check the portal to find out when the exam room opens."],["try out","phr v","denemek","I want to try out that new bakery around the corner this weekend."]]},{"id":"r5","name":"Reading 5 · Saving Daylight","words":[["observance","n","uygulama","Daylight saving observance varies widely from country to country."],["abolish","v","kaldırmak","Several lawmakers voted to abolish seasonal clock changes."],["implement","v","uygulamak","The university will implement the new grading system in autumn."],["foe","n","düşman","Even his fiercest political foe respected his honesty."],["facilitate","v","kolaylaştırmak","Clear diagrams facilitate learning during complex lectures."],["boost","v","artırmak","Extra daylight in the evening can boost local shop sales."],["substantially","adv","önemli ölçüde","Energy costs fell substantially after insulating the building."],["susceptibility","n","yatkınlık","Lack of sleep increases susceptibility to seasonal colds."]]},{"id":"ws2","name":"Essential Vocab · Worksheet 2","words":[["anticipate","v","öngörmek","Engineers anticipate heavy traffic and add an extra lane."],["attainable","adj","ulaşılabilir","Set attainable goals so you stay motivated every week."],["cease","v","durmak","The loud construction noise finally ceased at six o'clock."],["coherent","adj","tutarlı","Make sure your essay presents a clear, coherent argument."],["restrain","v","dizginlemek","He had to restrain himself from laughing during the ceremony."],["compatible","adj","uyumlu","Check whether this charger is compatible with your phone model."],["confine","v","sınırlamak","Please confine your comments to the topic on the agenda."],["precede","v","önce gelmek","A brief safety briefing will precede the lab experiment."],["inherent","adj","doğal","There is an inherent risk in every extreme mountain sport."],["insight","n","içgörü","Her interview gave us valuable insight into startup life."]]}]},{"id":"w5","name":"Week 5","sections":[{"id":"u3gs","name":"Insight B2 · Unit 3 Global Skills","words":[["equality","n","eşitlik","The law guarantees equality of opportunity for every applicant."],["data","n","veri","We collected temperature data every ten minutes during the test."],["visualization","n","görselleştirme","Clear data visualization turns complex spreadsheets into instant insights."],["method","n","yöntem","Which statistical method did you use to clean the results?"],["take a look at","phr","göz atmak","Let's take a look at the sales chart before making a decision."],["figures","n","rakamlar","The latest figures show a steady increase in solar adoption."],["taken","v","alınan","The survey samples were taken from five different universities."],["represent","v","temsil etmek","Each blue dot on the map represents a public library."],["measure","v","ölçmek","This sensor can measure tiny changes in air pressure."],["trend","n","eğilim","The graph reveals a clear upward trend in electric bike sales."],["indicate","v","göstermek","Red arrows indicate where traffic slows down most."],["pie chart","n","pasta grafiği","A pie chart makes it easy to see each department's budget share."],["donut chart","n","halka grafik","She placed the total revenue right inside the donut chart."],["pictogram","n","piktogram","Each cup icon on the pictogram stands for ten thousand coffees."],["scatter graph","n","dağılım grafiği","The scatter graph compared study hours against final grades."],["bar chart","n","çubuk grafik","We used a bar chart to compare rainfall across twelve months."],["venn diagram","n","venn şeması","A venn diagram highlighted the skills shared by both roles."],["mind/concept map","n","zihin haritası","Drawing a mind map helped me organize my essay ideas."],["line graph","n","çizgi grafik","The line graph tracked the patient's heart rate over an hour."],["evaluate","v","değerlendirmek","Scientists carefully evaluate every claim before publishing results."],["concise","adj","özlü","Keep your presentation slides concise and easy to scan."],["misleading","adj","yanıltıcı","Cutting off the bottom of a chart axis can be very misleading."],["critical","adj","eleştirel","Good readers stay critical whenever they see dramatic headlines."],["sample","n","örneklem","A larger sample produces far more reliable poll results."]]},{"id":"ct5","name":"Contemporary Topics 3 · Unit 5","words":[["conscious","adj","bilinçli","She made a conscious effort to speak more slowly on stage."],["consciously","adv","bilinçli olarak","We don't always consciously notice background music in stores."],["consciousness","n","bilinç","The boxer regained consciousness a few seconds after the fall."],["decade","n","on yıl","Electric vehicles have improved dramatically over the last decade."],["implicit","adj","örtük","There was an implicit agreement that nobody would share the draft."],["imply","v","ima etmek","Are you trying to imply that the data was changed?"],["implicitly","adv","örtük olarak","The rules implicitly assumed that everyone owned a car."],["temporarily","adv","geçici olarak","The bridge is temporarily closed for routine maintenance."],["logic","n","mantık","Follow the logic of the proof step by step."],["logical","adj","mantıklı","Testing the smallest part first is the most logical approach."],["logically","adv","mantıklı olarak","When you look at the evidence logically, the answer is clear."],["manipulate","v","manipüle etmek","Advertisers sometimes try to manipulate buyers through fear."],["manipulative","adj","manipülatif","He recognized her manipulative tactics and calmly said no."],["manipulation","n","manipülasyon","Photo manipulation makes it hard to trust every viral picture."],["recall","v","hatırlamak","I can't recall where I left my blue notebook yesterday."],["release","v","serbest bırakmak","Exercise causes the brain to release feel-good chemicals."],["retain","v","tutmak","Active flashcards help you retain vocabulary much longer."]]},{"id":"r7","name":"Reading 7 · Birth Order","words":[["correlation","n","korelasyon","Researchers found a strong correlation between sleep and focus."],["conduct","v","yürütmek","The psychology department will conduct a survey next spring."],["tend to","v","eğiliminde olmak","Oldest siblings often tend to take on leadership roles early."],["comprehend","v","anlamak","Young children struggle to comprehend abstract time concepts."],["likelihood","n","olasılık","Wearing a seatbelt greatly reduces the likelihood of serious injury."],["be inclined to","phr","meyilli olmak","Tired shoppers are more inclined to make impulse purchases."],["excel","v","üstün olmak","She began to excel in robotics as soon as she joined the lab."],["attain","v","ulaşmak","With steady practice, you can attain a high level of fluency."]]}]},{"id":"w6","name":"Week 6","sections":[{"id":"u4a","name":"Insight B2 · Unit 4A","words":[["screen","n","ekran","Staring at a bright screen late at night disrupts sleep."],["mind","n","zihin","Regular meditation helps calm a restless mind."],["cause","v/n","neden","Doctors are still investigating the main cause of the allergy."],["shift","n/v","değişim","There has been a noticeable shift toward remote education."],["engineer","n","mühendis","The biomedical engineer designed a lighter prosthetic hand."],["baldness","n","kellik","Male pattern baldness is strongly linked to genetics."],["disability","n","engellilik","Public buses should be accessible to passengers with any disability."],["depression","n","depresyon","Talking to a professional is an important step in treating depression."],["deafness","n","sağırlık","Prolonged exposure to loud machinery can cause permanent deafness."],["aggression","n","saldırganlık","Overcrowding can trigger aggression among wild animals."],["addiction","n","bağımlılık","Constant notifications are designed to fuel phone addiction."],["short-sightedness","n","miyop","She wears glasses to correct her mild short-sightedness."],["imperfection","n","kusur","Every handmade clay mug has its own charming imperfection."],["restore","v","onarmak","The surgery helped restore movement in his injured shoulder."],["motor functions","phr","motor işlevler","Physical therapy helps patients recover basic motor functions."],["dystopian","adj","distopik","The novel describes a dystopian future ruled by surveillance."],["mutations","n","mutasyonlar","Random genetic mutations can occasionally help a species survive."]]},{"id":"u4c","name":"Insight B2 · Unit 4C","words":[["be receptive to","phr","açık olmak","Our mentor is always receptive to fresh project ideas."],["be unable to decide","phr","kararsız kalmak","I was unable to decide between the blue and grey coats."],["become crazy","phr","çıldırmak","People nearly became crazy waiting in that endless queue."],["decide","v","karar vermek","We need to decide on a date for the weekend trip tonight."],["decide something different","phr","fikrini değiştirmek","She planned to study law, then decided something different."],["remember","v","hatırlamak","Please remember to back up your code before updating."],["speak to someone angrily","phr","azarlamak","He regretted speaking to his teammate angrily after the loss."],["stop somebody thinking about something unpleasant","phr","kafasını dağıtmak","A funny movie can stop someone thinking about something unpleasant."],["bear in mind","idiom","akılda tutmak","Bear in mind that the library closes early on Sundays."],["have an open mind","idiom","açık fikirli olmak","Try to have an open mind when tasting unfamiliar dishes."],["change our minds","idiom","fikrini değiştirmek","We wanted to drive, but the snow made us change our minds."],["encourage","v","teşvik etmek","Good coaches encourage players to learn from every mistake."],["bother","v","rahatsız etmek","Does the noise from the street bother you while studying?"]]},{"id":"u4d","name":"Insight B2 · Unit 4D","words":[["ambition","n","tutku","Her ambition drove her to build a startup before graduating."],["creativity","n","yaratıcılık","Game design blends strong programming skills with creativity."],["determination","n","kararlılık","He trained through winter rain with impressive determination."],["honesty","n","dürüstlük","Lasting friendships are built on trust and honesty."],["morality","n","ahlak","The story questions the morality of playing with human life."],["patience","n","sabır","Learning to play the violin well takes plenty of patience."],["self-discipline","n","özdisiplin","Waking up early to study requires steady self-discipline."],["vision","n","vizyon","The architect had a bold vision for a carbon-neutral campus."],["recounts","v","anlatır","In chapter three, the narrator recounts his terrifying dream."],["industrialization","n","sanayileşme","Rapid industrialization reshaped European cities in the 1800s."],["rebellious","adj","asi","As a rebellious teenager, he refused to follow strict trends."],["spark","n","kıvılcım","A single electric spark brought the strange machine to life."],["endure","v","katlanmak","Explorers had to endure freezing winds across the ice sheet."],["dreary","adj","kasvetli","It was a cold, dreary November afternoon with grey skies."],["dismally","adv","kasvetli biçimde","Rain pattered dismally against the dark laboratory window."],["failing","adj","sönükleşen","He kept reading by the failing light of a single candle."],["dim","adj","loş","It was hard to recognize faces in the dim hallway."],["breathless","adj","nefessiz","She arrived breathless after sprinting up four flights of stairs."],["unable to sleep","adj phrase","uykusuz","He lay awake all night, unable to sleep because of worry."],["tiredness","n","yorgunluk","After ten hours of coding, sudden tiredness hit him hard."],["cold sweat","n","soğuk ter","He woke up from the nightmare drenched in a cold sweat."],["anxiety","n","kaygı","Deep breathing exercises can ease pre-exam anxiety."],["disgust","n","tiksinti","She turned away in disgust at the smell of spoiled milk."],["disturbed","adj","rahatsız","The audience felt deeply disturbed by the film's ending."],["miserably","adv","sefilce","The plan failed miserably when the power cord came loose."],["failure","n","başarısızlık","Every inventor treats an early failure as useful feedback."],["responsibility","n","sorumluluk","Owning a pet carries daily responsibility for its care."],["disapprove","v","onaylamamak","His parents initially disapproved of his risky career switch."],["experiment","n","deney","The physics experiment confirmed our calculations accurately."],["lifeless","adj","cansız","The dry plants looked lifeless until the spring rain returned."],["creature","n","yaratık","A glowing sea creature drifted silently past the submarine."],["terrible","adj","korkunç","A terrible storm knocked down trees all along the coast."],["wretch","n","zavallı","The lonely wretch wandered through the snow without a coat."],["miserable","adj","perişan","Catching a cold on holiday made him feel utterly miserable."],["dull","adj","donuk","The old paint had faded to a dull yellow colour."],["watery","adj","sulu","The freezing wind left everyone with red noses and watery eyes."],["pearly white","adj","inci beyazı","The monster smiled, revealing unsettling pearly white teeth."],["shriveled","adj","buruşuk","Forgotten apples sat shriveled at the bottom of the fruit bowl."],["horror","n","dehşet","She gasped in horror when the vase slipped off the shelf."],["chatter","v","takırdamak","The icy breeze made my teeth chatter as I waited outside."],["inarticulate","adj","anlaşılmaz","Shock left him making only brief, inarticulate sounds."],["stretches out","v","uzatır","The runner stretches out his arm to grab the water cup."]]},{"id":"ve4","name":"Vocabulary Extra 4","words":[["artery","n","atardamar","Each artery carries oxygen-rich blood away from the heart."],["(thigh) bone","n","kemik","The thigh bone is the longest and strongest bone in the body."],["brain","n","beyin","Sleep allows the brain to organize memories from the day."],["break sb's heart","idiom","kalbini kırmak","It would break her heart if you forgot her graduation."],["change your mind","idiom","fikrini değiştirmek","Let me know if you change your mind about joining dinner."],["dig your heels in","idiom","diretmek","He dug his heels in and refused to lower the asking price."],["have at hand","idiom","elinin altında olmak","Keep a calculator at hand during the physics lab."],["head and shoulders above","idiom","açık ara üstün","Her final project was head and shoulders above the rest."],["heart","n","kalp","Cardio training makes your heart pump blood more efficiently."],["liver","n","karaciğer","The liver filters toxins out of the bloodstream continuously."],["lung","n","akciğer","Deep breaths fill every corner of your lungs with fresh air."],["(there is) more to sb than meets the eye","idiom","göründüğünden fazlası","He seems quiet, but there is more to him than meets the eye."],["pull sb's leg","idiom","dalga geçmek","Don't panic—I'm only pulling your leg about the pop quiz!"],["rib","n","kaburga","The cyclist bruised a rib when he slipped on wet gravel."],["see eye to eye","idiom","anlaşmak","We don't always see eye to eye on music, yet we stay close."],["skull","n","kafatası","The thick skull protects the human brain from impact."],["spine","n","omurga","Good posture keeps your spine straight while sitting at a desk."],["stomach","n","mide","Never take strong painkillers on an empty stomach."],["tear your hair out","idiom","saçını başını yolmak","That tiny missing semicolon almost made me tear my hair out."],["vein","n","toplardamar","The nurse gently found a vein to take a blood sample."],["(a) weight off your shoulders","idiom","büyük rahatlama","Submitting the thesis felt like a huge weight off my shoulders."],["get into the wrong hands","idiom","yanlış ellere geçmek","Encrypt your backups so private data never gets into the wrong hands."],["give somebody extra time","phr v","ek süre vermek","The professor agreed to give students extra time for the lab report."],["flowing","adj","akıcı","Her flowing handwriting looked like classic calligraphy."]]},{"id":"ws3","name":"Essential Vocab · Worksheet 3","words":[["found","v","kurmak","Two college friends founded the publishing company in 2019."],["overlap","v","örtüşmek","Our math and physics lectures overlap on Tuesday mornings."],["assurance","n","güvence","The landlord gave us his assurance that the heater would be fixed."],["distorted","adj","bozuk","The cheap speaker produced a loud, distorted sound."],["rigid","adj","katı","The school replaced its rigid timetable with flexible study blocks."],["subordinate","adj","ast","Personal preferences must stay subordinate to team safety."],["compile","v","derlemek","She spent two days compiling all the interview notes into one file."],["collapse","v","çökmek","The old wooden roof could collapse under heavy wet snow."],["violate","v","ihlal etmek","Copying someone else's code will violate academic integrity rules."],["arbitrary","adj","keyfi","The fine felt completely arbitrary because no rule was posted."]]}]},{"id":"w7","name":"Week 7","sections":[{"id":"u5a","name":"Insight B2 · Unit 5A","words":[["move on","phr v","devam etmek","Once we solve step one, we can move on to the next equation."],["add on","phr v","eklemek","They decided to add on an extra balcony during renovations."],["attach","v","iliştirmek","Please attach your resume as a PDF before sending the email."],["brush up on","phr v","tazelemek","I need to brush up on my Spanish before flying to Madrid."],["continue to do something","v phr","devam etmek","Even after retiring, she continued to paint every afternoon."],["cheer on","phr v","tezahürat etmek","Friends stood at the finish line to cheer on the runners."],["disrespectful","adj","saygısız","Talking loudly during a concert is disrespectful to performers."],["develop","v","geliştirmek","Daily reading helps you develop a much richer vocabulary."],["embed","v","yerleştirmek","You can embed short educational videos directly into your slides."],["agree to do something","v phr","kabul etmek","He agreed to drive us to the airport early Monday morning."],["gesture","n","jest","A polite nod is a universal gesture of acknowledgement."],["dress in","phr v","giyinmek","Guests were asked to dress in dark colours for the gala."],["glossary","n","sözlükçe","Check the glossary at the back of the textbook for key terms."],["improve a skill","v phr","beceri geliştirmek","Short daily drills are the fastest way to improve a skill."],["injustice","n","adaletsizlik","Journalists play a crucial role in exposing social injustice."],["enclose","v","eklemek","Please enclose a copy of your student ID inside the envelope."],["random","adj","rastgele","The app picks a random card whenever you press shuffle."],["encode","v","kodlamak","Computers encode text and images into streams of ones and zeros."],["sarcastic","adj","alaycı","His sarcastic tone made it obvious he didn't love the rain."],["encourage","v","cesaretlendirmek","Positive feedback encourages shy students to speak up in class."],["slip on","phr v","giymek","I slipped on my jacket and ran down to catch the ferry."],["enlarge","v","büyütmek","Click the icon to enlarge the wiring diagram."],["switch on","phr v","açmak","Switch on the desk lamp before reading in the dark."],["ensure","v","sağlamak","Double-checking the bolts will ensure the shelf stays sturdy."],["take on","phr v","üstlenmek","She agreed to take on the role of project coordinator."],["entitle","v","hak tanımak","Your museum pass entitles you to free entry all year."],["universal","adj","evrensel","Laughter is a universal language understood everywhere."],["entrust","v","emanet etmek","He entrusted his spare apartment keys to his best friend."],["keep on","phr v","sürdürmek","If you keep on practising, those chords will feel effortless."],["embolden","v","cesaretlendirmek","Winning the first round emboldened the team to attack harder."],["enable","v","olanak tanımak","Fast internet enables students to collaborate from anywhere."],["empower","v","güçlendirmek","Open-source tools empower beginners to build real software."]]},{"id":"ct6","name":"Contemporary Topics 3 · Unit 6","words":[["notion","n","kavram","Many people still reject the notion that machines can be creative."],["basis","n","temel","Mutual respect forms the basis of every healthy partnership."],["express","v","ifade etmek","Poetry allows writers to express feelings words rarely catch."],["be flooded by","phr","boğulmak","After the announcement, the office was flooded by phone calls."],["phase","n","aşama","The prototype has now entered its final testing phase."],["resistance","n","direnç","The new parking rule met strong resistance from local shops."]]},{"id":"r9","name":"Reading 9 · Schizophrenia","words":[["classify","v","sınıflandırmak","Biologists classify animals according to shared physical traits."],["manifest","v","ortaya çıkmak","Stress can manifest as headaches or trouble sleeping."],["severe","adj","şiddetli","A severe winter freeze damaged citrus crops across the valley."],["affliction","n","rahatsızlık","Modern medicine has cured many afflictions that were once fatal."],["unravel","v","çözmek","Researchers are still trying to unravel how memory works."],["prevalent","adj","yaygın","Seasonal allergies are especially prevalent in late spring."],["gradual","adj","kademeli","Muscle growth is a gradual process requiring steady effort."],["interval","n","aralık","Buses leave the main terminal at ten-minute intervals."]]}]},{"id":"w8","name":"Week 8","sections":[{"id":"u5c","name":"Insight B2 · Unit 5C","words":[["at some point","idiom","bir noktada","We will have to replace these worn tyres at some point."],["from my point of view","idiom","bence","From my point of view, the shorter route is much safer."],["let me know","idiom","haber ver","Let me know as soon as your train arrives at the station."],["on the point of","phr v","üzere olmak","I was on the point of leaving when the phone finally rang."],["point out","phr v","belirtmek","She politely pointed out a small typo on slide four."],["take your point","idiom","hak vermek","I take your point, though we still need to cut costs."],["the point is","idiom","mesele şu","The point is that we must finish testing before Friday."],["up to a point","idiom","bir yere kadar","I agree with your criticism up to a point, not completely."],["there is no point in","expr","anlamı yok","There is no point in worrying about rain we cannot stop."],["classic","n","klasik","The novel became an instant classic taught in high schools."],["horror","n","korku","We watched a low-budget horror film with all the lights off."],["fantasy","n","fantastik","Dragons and ancient kingdoms are staples of epic fantasy."],["romance","n","romantik","She prefers historical romance novels over action thrillers."],["sci-fi thriller","n","bilimkurgu gerilim","The sci-fi thriller kept us guessing until the very last scene."],["adventure","n","macera","Hiking across the coastal trail was an unforgettable adventure."]]},{"id":"u5d","name":"Insight B2 · Unit 5D","words":[["abuse","n","istismar","Hotlines exist to protect victims of online abuse."],["barrier","n","engel","Language shouldn't be a barrier to learning engineering."],["come a long way","idiom","çok yol katetmek","Battery technology has come a long way in just ten years."],["follow in sb's footsteps","phrase","izinden gitmek","She decided to follow in her mother's footsteps and study medicine."],["transcend","v","aşmak","Great music can transcend borders and bring strangers together."],["pinnacle","n","zirve","Winning the championship was the pinnacle of his athletic career."],["speak out against","phr v","karşı çıkmak","Citizens gathered to speak out against illegal deforestation."],["sibling","n","kardeş","Growing up with an older sibling taught me how to share."],["resonate with","phr v","yankı bulmak","Her honest speech resonated with young voters nationwide."],["relate to","phr v","bağ kurmak","Many students could easily relate to the struggles in the film."],["inauguration","n","açılış","Thousands watched the live broadcast of the president's inauguration."]]},{"id":"ct8","name":"Contemporary Topics 3 · Unit 8","words":[["civil liberties","n","sivil özgürlükler","Cameras in public squares raise concerns about civil liberties."],["commercial","adj","ticari","The district is packed with commercial offices and banks."],["composite","adj","bileşik","Modern aircraft wings are built from light composite materials."],["controversial","adj","tartışmalı","Facial recognition in schools remains a controversial topic."],["deterrent","n","caydırıcı","High speeding fines act as a strong deterrent for reckless drivers."],["sophisticated","adj","gelişmiş","Banks rely on sophisticated encryption to guard accounts."],["suspected","adj","şüpheli","Police questioned the suspected thief outside the store."],["via","prep","aracılığıyla","We sent the updated lab files via the campus cloud portal."],["(an) aspect (of sth)","n","yön","Cost is only one aspect of choosing a new laptop."],["be monitored by","vp","izlenmek","Patients in intensive care are continuously monitored by sensors."],["be suspected of","vp","şüphelenilmek","The firm is suspected of hiding millions in unpaid taxes."],["take advantage of","phr","faydalanmak","Take advantage of office hours whenever a topic feels unclear."],["(a) threat (to)","n","tehdit","Phishing links pose a constant threat to personal privacy."],["give access to","phr","erişim sağlamak","This keycard gives students access to the main study hall."],["the equivalent of","phr","eşdeğeri","That single burger contains the equivalent of three bowls of rice."],["be exposed to","vp","maruz kalmak","Factory workers must not be exposed to toxic fumes."],["become part of","phr","parçası olmak","Smartwatches have quickly become part of daily fitness routines."],["be unaware of sth","phr","farkında olmamak","Many users are unaware of how much location data apps collect."]]},{"id":"r11","name":"Reading 11 · The Impressionists","words":[["exhibit","n","sergi","The new museum exhibit showcases rare early oil sketches."],["enrage","v","öfkelendirmek","The sudden ticket price hike enraged loyal season holders."],["preliminary","adj","ön","Our preliminary test results look very promising so far."],["employ","v","kullanmak","Impressionist painters employed quick brushstrokes to catch sunlight."],["vary","v","değişmek","Ticket prices vary depending on how early you book."],["feature","v","yer vermek","The gallery will feature twenty paintings by local artists."],["leisure","n","boş zaman","Parks became popular spots for weekend leisure in Paris."],["distinctive","adj","ayırt edici","Van Gogh is famous for his bold, distinctive brushwork."]]},{"id":"ws4","name":"Essential Vocab · Worksheet 4","words":[["ambiguity","n","belirsizlik","Clear contracts remove any ambiguity about payment dates."],["bias","n","önyargı","Journalists try to report events without personal bias."],["commodity","n","emtia","Coffee beans are one of the world's most traded commodities."],["deny","v","inkar etmek","Nobody can deny that clean energy is growing rapidly."],["eliminate","v","ortadan kaldırmak","Careful proofreading helps eliminate careless grammar mistakes."],["contradiction","n","çelişki","There was an obvious contradiction between his two statements."],["crucial","adj","kritik","Regular maintenance is crucial for keeping any engine running smoothly."],["exploit","v","sömürmek","Fair-trade labels protect farmers from companies that exploit them."],["fluctuate","v","dalgalanmak","Fuel prices tend to fluctuate sharply during holiday seasons."],["erode","v","aşındırmak","Ocean waves slowly erode the limestone cliffs over centuries."]]}]},{"id":"w9","name":"Week 9","sections":[{"id":"ve5","name":"Vocabulary Extra 5","words":[["as soon as possible","idiom","en kısa sürede","Please reply to the internship email as soon as possible."],["be right back","idiom","hemen dönüyorum","Hold on a second, I'll be right back with the charger."],["by the way","idiom","bu arada","By the way, did you remember to bring the spare keys?"],["for your information","idiom","bilginize","For your information, Friday's lab has moved to room 204."],["in my humble opinion","idiom","naçizane fikrimce","In my humble opinion, the sequel was better than the original."],["laugh out loud","jargon","kahkaha atmak","That meme made me laugh out loud on the quiet bus."],["thanks in advance","phr","şimdiden teşekkürler","Could you send me today's slides? Thanks in advance!"],["hardback","n","ciltli kitap","Collectors prefer the hardback edition because it lasts longer."],["paperback","n","karton kapaklı","A light paperback is much easier to carry on the train."],["bibliography","n","kaynakça","List every academic paper you cited in the bibliography."],["contents page","n","içindekiler","Check the contents page to see where chapter six starts."],["glossary","n","sözlükçe","Unfamiliar technical words are defined in the glossary."],["index","n","dizin","Use the index at the end to find every mention of gravity."],["imprint page","n","künye sayfası","The publisher and print year appear on the imprint page."],["title page","n","iç kapak","Open past the cover to see the author's name on the title page."],["back cover","n","arka kapak","I always read the short summary on the back cover first."],["dust jacket","n","şömiz","Take off the paper dust jacket so it doesn't tear while reading."],["front cover","n","ön kapak","The minimalist artwork on the front cover caught my eye."],["spine","n","sırt","The gold letters on the book's spine had faded with age."],["on my way","expr","yoldayım","I'm already on my way—see you outside the cafe in five."],["talk to you later","expr","sonra konuşuruz","My battery is at two percent, so I'll talk to you later!"],["to be honest","expr","dürüst olmak gerekirse","To be honest, I preferred the first version of the logo."]]},{"id":"u5gs","name":"Insight B2 · Unit 5 Global Skills","words":[["climb the career ladder","idiom","kariyerde yükselmek","She worked relentlessly to climb the career ladder in finance."],["imposter syndrome","n","sahtekarlık sendromu","Many top students experience imposter syndrome in their first year."],["land a job","idiom","iş bulmak","He managed to land a job at an aerospace firm right after graduating."],["overcome","v","üstesinden gelmek","Practice helped her overcome her nervousness during interviews."],["put into practice","phr v","uygulamaya koymak","Internships let you put classroom theory into practice."],["manage your finances","v phr","bütçe yönetmek","Tracking daily spending makes it easier to manage your finances."],["gain relevant experience","v phr","deneyim kazanmak","Student clubs are a great way to gain relevant experience early."],["pension contribution","n phr","emeklilik primi","The employer matches every monthly pension contribution."],["privileged","adj","ayrıcalıklı","Growing up with access to great tutors gave him a privileged start."],["mental well-being","n phr","ruh sağlığı","Regular walks and proper rest protect your mental well-being."],["finances","n","mali durum","Reviewing your finances every month prevents surprise debts."],["friendships","n","arkadaşlıklar","Some of your strongest friendships begin during university."],["living arrangements","n phr","yaşam düzeni","Dormitories offer affordable living arrangements for newcomers."],["working relationships","n phr","iş ilişkileri","Clear communication builds healthy working relationships."],["daily routine","n phr","günlük rutin","A consistent daily routine helps you stay productive and calm."],["workload","n","iş yükü","Midterm week doubled everyone's usual academic workload."],["identity","n","kimlik","Don't let your job title define your entire personal identity."],["self-confidence","n","özgüven","Solving tough problems on your own steadily builds self-confidence."]]},{"id":"u6a","name":"Insight B2 · Unit 6A","words":[["(set the) agenda","n","gündem","Social media trends often set the agenda for evening news."],["(expose) corruption","n","yolsuzluk","Investigative reporters risked their safety to expose corruption."],["(lack) credibility","n","güvenilirlik","Without verified sources, the rumour completely lacks credibility."],["(make) headlines","n","manşet","The unexpected upset made headlines around the world."],["(spread a) rumour","n","söylenti","It is irresponsible to spread a rumour without checking facts."],["(trace) sources","n","kaynaklar","Fact-checkers trace sources back to the original document."],["break the news","idiom","haberi duyurmak","She gently called her family to break the news about moving abroad."],["go viral","phr v","viral olmak","His ten-second animation went viral overnight with millions of views."],["restrain","v","engellemek","Police tried to restrain the excited fans near the stadium gate."],["code of conduct","n phr","davranış kuralları","All club members must sign the official code of conduct."],["abuse of power","n phr","yetki suistimali","Using public funds for private trips is a clear abuse of power."],["trending","adj","gündemde","The derby match was the number one trending topic online."],["censorship","n","sansür","Strict censorship prevented independent papers from printing the story."],["fixed elections","n phr","hileli seçimler","Protesters demanded accountability after reports of fixed elections."],["eyewitness footage","n phr","görgü tanığı görüntüsü","Smartphone eyewitness footage showed exactly how the fire started."],["bear witness","v phr","tanıklık etmek","Local residents came forward to bear witness to the event."],["self-defense","n","meşru müdafaa","The court ruled that he acted purely in self-defense."]]},{"id":"ct9","name":"Contemporary Topics 3 · Unit 9","words":[["accent","n","aksan","You could still hear a faint Scottish accent when she spoke."],["discrete","adj","ayrık","Digital signals break sound waves into discrete numeric steps."],["distinct","adj","belirgin","Each coffee region produces beans with a distinct flavour."],["flexible","adj","esnek","Having a flexible schedule makes balancing work and study easier."],["nonverbal behavior","np","sözsüz iletişim","Eye contact and posture are key parts of nonverbal behavior."],["precise","adj","kesin","Laser cutters make precise cuts down to a fraction of a millimetre."],["random","adj","rastgele","The quiz picks ten random questions from the chapter bank."],["ultimate","adj","nihai","Our ultimate goal is to achieve zero waste across the campus."],["convey","v","aktarmak","A short pause can convey more emotion than a long speech."],["perception","n","algı","Lighting can dramatically alter our perception of colour."],["refer","v","atıfta bulunmak","During the lecture, please refer to table two on page twelve."],["range","n","aralık","The human ear detects a wide range of sound frequencies."],["capacity","n","kapasite","The stadium reached its full seating capacity before kickoff."],["compared to","phr","kıyasla","This year's winter feels mild compared to last January."],["be skilled at","phr","usta olmak","She is remarkably skilled at solving difficult logic puzzles."]]},{"id":"r13","name":"Reading 13 · The Neanderthals","words":[["identify","v","tanımlamak","DNA testing helped scientists identify the ancient bones."],["compassion","n","şefkat","Fossil evidence suggests Neanderthals cared for injured kin with compassion."],["wipe out","phr v","yok etmek","Sudden climate shifts can wipe out entire animal populations."],["distinguish","v","ayırt etmek","Experts can easily distinguish stone tools made by different groups."],["indication","n","belirti","Charred seeds were a clear indication that they cooked plants."],["advance","n","ilerleme","Control of fire was a major technological advance in prehistory."],["resemble","v","benzemek","Modern humans still closely resemble their ancient ancestors."],["noteworthy","adj","dikkate değer","The cave paintings are noteworthy for their lifelike detail."]]}]},{"id":"w10","name":"Week 10","sections":[{"id":"u6c","name":"Insight B2 · Unit 6C","words":[["unpopularity at school","n phr","okulda dışlanma","Early unpopularity at school pushed some creators toward art."],["parental neglect","n phr","ebeveyn ihmali","Psychologists link childhood insecurity to parental neglect."],["need for approval","n phr","onay ihtiyacı","Chasing likes online often reflects a deep need for approval."],["survival instinct","n phr","hayatta kalma içgüdüsü","His survival instinct kicked in as soon as the brakes failed."],["adrenaline rush","n phr","adrenalin patlaması","Skydiving gives thrill-seekers an unforgettable adrenaline rush."],["financial rewards","n phr","maddi kazanç","Top athletes earn huge financial rewards from sponsorships."],["desire to influence people","n phr","etkileme arzusu","A strong desire to influence people drew him into politics."],["possibility of a longer life","n phr","uzun yaşam olasılığı","Healthy habits raise the possibility of a longer life."],["possibility of a happier life","n phr","mutlu yaşam olasılığı","Meaningful work offers the possibility of a happier life."],["out of one's depth","idiom","boyunu aşmak","Without calculus basics, he felt completely out of his depth."],["in the limelight","idiom","göz önünde","After winning the Oscar, the young actor stayed in the limelight."],["out on a limb","idiom","risk almak","She went out on a limb by defending the unpopular proposal."],["in step with","idiom","uyumlu","The brand stays in step with changing streetwear trends."],["out of character","idiom","alışılmadık","Snapping at a waiter was totally out of character for him."],["out of favour","idiom","gözden düşmüş","Skinny jeans gradually fell out of favour with younger buyers."],["in one's element","idiom","kendi alanında","Once she steps onto the stage, she is right in her element."],["in the offing","idiom","yakında","Rumours suggest a major hardware launch is in the offing."],["act out","phr v","canlandırmak","Drama students act out famous scenes without reading scripts."],["feel in","phr v","uyum hissetmek","It took a few weeks for the transfer student to feel in at the club."],["fame in","phr v","üne kavuşmak","Many indie creators find fame in niche gaming communities."],["fell out","phr v","bozuşmak","The two bandmates fell out over royalties and split up."],["get out","phr v","ortaya çıkmak","Somehow the secret release date got out before the event."]]},{"id":"ve6","name":"Vocabulary Extra 6","words":[["audio engineer","n","ses mühendisi","The audio engineer balanced the vocals and bass perfectly."],["axe","v","iptal etmek","The studio decided to axe the show after just one season."],["back","v","desteklemek","Several investors agreed to back the indie film project."],["bid","n","girişim","The city launched a bold bid to host the summer games."],["boom","n","patlama","Streaming services caused a huge boom in documentary production."],["costume designer","n","kostüm tasarımcısı","The costume designer stitched authentic medieval wool cloaks."],["curb","v","kısıtlamak","New parking fees aim to curb heavy downtown car traffic."],["face","v","yüzleşmek","Startups often face tight cash flow during their first year."],["fall","n","düşüş","Cinema attendance saw a sharp fall over the winter."],["lighting","n","aydınlatma","Soft warm lighting transformed the mood of the final scene."],["plea","n","yakarış","The charity issued an urgent plea for winter blankets."],["prop","n","sahne eşyası","That wooden sword is just a lightweight foam prop."],["quit","v","bırakmak","He decided to quit his office job and open a bakery."],["screenplay","n","senaryo","She spent two winters writing her first feature screenplay."],["scriptwriter","n","senarist","A talented scriptwriter makes every line of dialogue sound real."],["soundtrack","n","film müziği","I still listen to the game's orchestral soundtrack while coding."],["stunt double","n","dublör","A professional stunt double performed the rooftop jump safely."],["uncertain","adj","belirsiz","The release date remains uncertain due to filming delays."],["vow","v","yemin etmek","The director vowed to finish the trilogy without CGI shortcuts."],["director","n","yönetmen","The director asked for one more take before sunset."],["location","n","mekan","They filmed the desert scenes on location in southern Spain."],["storyline","n","konu","The complex storyline kept viewers hooked for all six seasons."],["support","v","desteklemek","Local fans came out to support the youth basketball team."],["promise","v","söz vermek","I promise to return your torque wrench tomorrow morning."],["cut","v","kesmek","The editor had to cut twenty minutes to tighten the pacing."],["attempt","v","denemek","She will attempt to break the national high-jump record."],["decrease","n","azalma","Switching to LEDs led to a steady decrease in power bills."],["request","n","talep","The librarian approved our request for two extra textbooks."],["control","v","kontrol etmek","A smart thermostat helps control the room temperature automatically."],["resign","v","istifa etmek","The coach chose to resign after four straight defeats."],["deal with","phr v","başa çıkmak","Customer support teams deal with hundreds of tickets daily."],["unsure","adj","emin değil","I'm still unsure which elective course fits my timetable best."]]},{"id":"r15","name":"Reading 15 · Less Sleep","words":[["become accustomed to","phr","alışmak","It takes time to become accustomed to waking up at six."],["reveal","v","ortaya çıkarmak","Sleep studies reveal how badly fatigue slows reaction times."],["enviable","adj","imrenilecek","He has an enviable ability to fall asleep on any flight."],["allegedly","adv","iddia edildiğine göre","Several famous inventors allegedly slept only four hours a night."],["be deprived of","phr","mahrum kalmak","Students deprived of rest struggle to concentrate in lectures."],["subsequently","adv","sonrasında","He skipped lunch and subsequently felt dizzy during training."],["rely on","phr v","güvenmek","Don't rely on energy drinks to replace real nighttime sleep."],["inspire","v","ilham vermek","Her disciplined routine inspired the whole dorm to wake earlier."]]},{"id":"ws5","name":"Essential Vocab · Worksheet 5","words":[["convert","v","dönüştürmek","Solar cells convert sunlight directly into electrical energy."],["integrity","n","dürüstlük","A scientist's reputation depends above all on academic integrity."],["dispose","v","elden çıkarmak","Please dispose of dead batteries in the special recycling bin."],["conform","v","uymak","All helmets must conform to European impact safety standards."],["terminate","v","sonlandırmak","Either party may terminate the rental contract with notice."],["equipped","adj","donanımlı","The science lab is equipped with microscopes and digital sensors."],["prospect","n","olasılık","The prospect of studying abroad excited every sophomore."],["uniformity","n","tekdüzelik","Strict dress codes create visual uniformity across the school."],["advocate","v","savunmak","Urban planners advocate for wider sidewalks and safer bike lanes."],["virtually","adv","neredeyse","The two prototypes looked virtually identical from the outside."]]}]},{"id":"w11","name":"Week 11","sections":[{"id":"u7a","name":"Insight B2 · Unit 7A","words":[["breathe life into","idiom","canlandırmak","Young café owners helped breathe life into the quiet alley."],["every walk of life","idiom","her kesimden","The street festival welcomed visitors from every walk of life."],["fight off","phr v","savuşturmak","Plenty of sleep helps your immune system fight off winter colds."],["lead a charmed life","idiom","şanslı yaşamak","Everything went so smoothly that he seemed to lead a charmed life."],["(a) matter of life and death","idiom","ölüm kalım meselesi","Calm down—missing one bus isn't a matter of life and death."],["(the) milestones in life","idiom","dönüm noktaları","Graduating and earning your licence are major milestones in life."],["(in the) prime of life","idiom","hayatının baharında","At thirty, the marathoner was running in the prime of life."],["put off","phr v","ertelemek","Don't put off studying for the final exam until the night before."],["shelf life","n","raf ömrü","Fresh bakery bread has a much shorter shelf life than packaged loaves."],["wear off","phr v","etkisi geçmek","The numbness from the dentist's injection started to wear off."],["set off","phr v","yola çıkmak","We set off at dawn to reach the coast before noon."],["cross off","phr v","üstü çizmek","It feels great to cross off finished tasks on a checklist."],["pay off","phr v","karşılığını vermek","Months of steady gym training are finally starting to pay off."]]},{"id":"u7c","name":"Insight B2 · Unit 7C","words":[["adolescent","n","ergen","Every adolescent needs both independence and supportive guidance."],["dependent","adj","bağımlı","Many college students remain financially dependent on their parents."],["dynamic","adj","dinamik","Her dynamic presentation kept the entire auditorium engaged."],["elderly","adj","yaşlı","He always offers his subway seat to elderly passengers."],["experienced","adj","deneyimli","An experienced mechanic spotted the loose belt within seconds."],["independent","adj","bağımsız","Living away from home teaches you to be truly independent."],["inexperienced","adj","deneyimsiz","Even inexperienced drivers gain confidence with calm practice."],["long in the tooth","idiom","yaşlanmış","My ten-year-old laptop is getting a bit long in the tooth."],["mature","adj","olgun","She handled the harsh criticism in a remarkably mature way."],["(be) over the hill","idiom","devri geçmiş","At thirty-eight, the midfielder proved he was far from over the hill."],["self-reliant","adj","kendi kendine yeten","Learning to cook and budget makes you more self-reliant."],["seniors","n","yaşlılar","The community centre offers free tech workshops for seniors."],["supportive","adj","destekleyici","Having supportive friends makes exam stress much easier to carry."],["vulnerable","adj","savunmasız","Coastal towns are especially vulnerable to rising sea levels."],["wise","adj","bilge","My grandfather always gives calm, wise advice when I'm stuck."],["youthful","adj","genç","His cheerful smile gave him a surprisingly youthful energy."],["youth","n","gençlik","She spent her youth swimming along the Aegean coast."],["benefit","n","yarar","Intergenerational housing brings a clear social benefit to cities."],["point of view","n phr","bakış açısı","Try looking at the argument from your opponent's point of view."],["bother","v","zahmet etmek","Don't bother cooking tonight—let's order pizza instead."],["positive aspect","adj + n","olumlu yön","One positive aspect of waking early is catching the quiet morning."],["drawback","n","dezavantaj","The only drawback of the laptop is its heavy power brick."],["entirely","adv","tamamen","Whether you join the club is entirely up to you."],["main","adj","ana","Safety is our main priority while testing high-voltage circuits."]]},{"id":"u7d","name":"Insight B2 · Unit 7D","words":[["drop out","phr v","bırakmak","Two tired cyclists had to drop out halfway up the mountain."],["get engaged","phr v","nişanlanmak","They got engaged during a sunset walk overlooking the sea."],["work for","phr v","için çalışmak","Her dream is to work for an international renewable energy firm."]]},{"id":"ve7","name":"Vocabulary Extra 7","words":[["ahead of time","adj","vaktinden önce","Submitting the assignment ahead of time saved us from server crashes."],["all the time","adv","her zaman","He wears his silver wristwatch practically all the time."],["at one time","idiom","bir zamanlar","At one time, trams ran right down the middle of this street."],["at the best of times","idiom","en iyi zamanda bile","Parking downtown is hard at the best of times, let alone on Friday."],["at the same time","idiom","aynı anda","It is hard to listen to a lecture and text at the same time."],["before my time","idiom","benden önce","Cassette tapes were already fading out before my time."],["behind the times","idiom","çağın gerisinde","Their cash-only ticket booth feels terribly behind the times."],["for the time being","idiom","şimdilik","Let's keep the draft layout as it is for the time being."],["from time to time","idiom","zaman zaman","I still play classic board games with my cousins from time to time."],["in next to no time","idiom","göz açıp kapayıncaya","With the shortcut, we reached the ferry pier in next to no time."],["in the course of time","idiom","zamanla","Small daily improvements add up dramatically in the course of time."],["in the nick of time","idiom","son anda","We jumped onto the commuter train in the nick of time."],["lifeboat","n","cankurtaran sandalı","Every passenger ferry carries enough lifeboats for all onboard."],["lifeguard","n","cankurtaran","The lifeguard blew her whistle when swimmers drifted too far out."],["lifeless","adj","cansız","Without a single plant, the grey concrete courtyard looked lifeless."],["lifelike","adj","gerçekçi","Her 3D sculpted portrait looked astonishingly lifelike."],["lifelong","adj","ömür boyu","He developed a lifelong passion for photography at age twelve."],["lifesaver","n","kurtarıcı","That portable battery pack was a real lifesaver on the bus."],["lifetime","n","ömür","Seeing a total solar eclipse is a once-in-a-lifetime event."],["lifestyle","n","yaşam tarzı","Balancing exercise, sleep, and home cooking creates a healthy lifestyle."],["lifespan","n","yaşam süresi","Well-cared-for sea turtles have a surprisingly long lifespan."]]},{"id":"ct10","name":"Contemporary Topics 3 · Unit 10","words":[["abandon","v","terk etmek","Ancient settlers had to abandon the valley after a long drought."],["abstract","adj","soyut","Digital currency feels much more abstract than silver coins."],["civilization","n","medeniyet","Trade routes connected almost every major ancient civilization."],["currency","n","para birimi","Always check the exchange rate before converting foreign currency."],["enormous","adj","devasa","Building the canal demanded an enormous amount of manual labour."],["heredity","n","kalıtım","Height is influenced by both nutrition and family heredity."],["initiative","n","girişim","Students launched a campus recycling initiative this semester."],["subjective","adj","öznel","Rating movies is subjective because everyone values different things."],["transaction","n","işlem","Contactless cards complete a checkout transaction in two seconds."],["undergo","v","geçirmek","The bridge will undergo structural repairs over the summer."],["play a role in","phr","rol oynamak","Trust plays a central role in every economic system."],["fluctuations in","n","dalgalanmalar","Small shops struggle with sudden fluctuations in supply prices."],["be symbolic of","phr","sembolü olmak","An olive branch is widely symbolic of peace and reconciliation."],["be a facilitator of","phr","kolaylaştırıcısı olmak","Fast ferries are a vital facilitator of daily city commuting."],["be tied to","phr","bağlı olmak","Local tourism income is closely tied to summer weather."],["move away from","phr","uzaklaşmak","Many European shops are moving away from paper receipts."],["carry out","v","yürütmek","The lab team carried out three trials to verify the results."]]},{"id":"r17","name":"Reading 17 · Bird Migration","words":[["phenomenon","n","olgu","Seasonal bird migration is one of nature's greatest phenomena."],["annual","adj","yıllık","Storks make an annual journey of thousands of kilometres."],["shift","v","kaymak","As daylight hours shift in autumn, flocks prepare to fly south."],["trigger","v","tetiklemek","Dropping temperatures trigger hormonal changes in migrating birds."],["expend","v","harcamak","Birds expend huge amounts of stored fat crossing open seas."],["altitude","n","irtifa","Geese often cruise at a remarkably high altitude to catch tailwinds."],["feasible","adj","uygulanabilir","Tracking tiny songbirds with GPS only recently became feasible."],["discern","v","algılamak","Migrating species can discern subtle changes in Earth's magnetic field."]]}]},{"id":"w12","name":"Week 12","sections":[{"id":"u7gs","name":"Insight B2 · Unit 7 Global Skills","words":[["stay in touch","phr v","iletişimde kalmak","Even after moving to different cities, we still stay in touch every week."],["deal with","phr v","ilgilenmek","Take a deep breath and deal with one task at a time."],["be aware of","phr v","farkında olmak","Be aware of the project deadline posted on the syllabus."],["get across","phr v","anlatmak","A clean diagram helps you get your point across quickly."],["get homesick","idiom","sıla hasreti çekmek","Many exchange students get homesick during their first month abroad."],["get into the habit of","idiom","alışkanlık edinmek","Try to get into the habit of reviewing notes for ten minutes daily."],["get more out of","idiom","daha çok verim almak","Asking questions helps you get more out of every lecture."],["get the chance","idiom","fırsat bulmak","I hope we get the chance to visit the Mediterranean coast next summer."],["get to grips with","idiom","kavramak","It took me two weeks to get to grips with the new design software."],["get to know","idiom","tanımak","Group labs are the easiest way to get to know your classmates."],["let sth get you down","idiom","moralini bozmak","Don't let one tough quiz get you down—you'll crush the next one."]]},{"id":"u8a","name":"Insight B2 · Unit 8A","words":[["avoid","v","kaçınmak","Try to avoid heavily processed snacks before an evening workout."],["ban","v","yasaklamak","Several cities voted to ban single-use plastic shopping bags."],["pay a fine","v phr","para cezası ödemek","Drivers who block crosswalks must pay a steep fine."],["sign a petition","v phr","dilekçe imzalamak","Thousands of citizens signed a petition to protect the coastal park."],["spread awareness","v phr","farkındalık yaymak","Documentaries help spread awareness about ocean microplastics."],["empathy for","n phr","empati","Volunteering builds genuine empathy for stray animals."],["better off without","adj phr","olmadan daha iyi","Most consumers are better off without sugary sodas."],["depend on","phr v","bağlı olmak","Rainforest wildlife depends on intact trees for food and shelter."],["ingredient in","n phr","içerik","Palm oil is a hidden ingredient in hundreds of packaged biscuits."],["thanks to","prep phr","sayesinde","Thanks to local conservationists, sea turtle nests doubled this year."],["attack on","n phr","saldırı","Illegal logging is a direct attack on endangered forest habitats."],["concerned about","adj phr","endişeli","Scientists are deeply concerned about rapidly warming oceans."],["fraction of","n phr","küçük bir kısmı","Only a tiny fraction of discarded plastic ever gets recycled."],["threatened with","adj phr","tehdit altında","Dozens of reef species are threatened with total extinction."],["based on","adj phr","dayalı","The new nutrition guide is based on ten years of clinical data."],["rise in","n phr","artış","There has been a sharp rise in plant-based menu options."],["result in","phr v","sonuçlanmak","Overfishing can quickly result in the collapse of marine ecosystems."],["finding it very hard to","phr","zorlanmak","Many households are finding it very hard to cut food waste."],["huge","adj","kocaman","Industrial farming requires huge amounts of fresh water."],["impressive","adj","etkileyici","The solar farm covers an impressive stretch of dry hillside."],["prohibit","v","yasaklamak","Park rules strictly prohibit lighting campfires during summer."],["painful","adj","acı verici","Watching the ancient forest burn was painful for local villagers."],["destroyed","adj","yok edilmiş","Heavy storms left the coastal boardwalk completely destroyed."],["important","adj","önemli","Bees play an important role in pollinating fruit orchards."],["numerous","adj","sayısız","Volunteers rescued numerous seabirds coated in spilled oil."],["struggling","adj","zorlanan","Small organic farms are struggling to compete with giant chains."],["massive","adj","devasa","A massive iceberg broke away from the Antarctic shelf."],["awe-inspiring","adj","hayranlık uyandıran","Standing beneath the giant redwoods is truly awe-inspiring."],["brutal","adj","acımasız","Poachers use brutal traps that injure wildlife indiscriminately."],["distressing","adj","üzücü","The footage of polluted rivers was deeply distressing to watch."],["wiped out","phr v","yok edilmiş","Disease wiped out nearly half of the island's native frogs."],["critical","adj","kritik","Clean wetlands are critical for filtering drinking water naturally."],["countless","adj","sayısız","Countless marine creatures mistake floating bags for jellyfish."],["unkind","adj","kaba","Leaving an injured animal untreated is cruel and unkind."],["heartless","adj","kalpsiz","Only a heartless owner would abandon a pet by the highway."],["callous","adj","duyarsız","Critics condemned the factory's callous dumping of chemical waste."],["cruel","adj","zalim","The court banned cruel testing practices on laboratory animals."]]},{"id":"u8b","name":"Insight B2 · Unit 8B","words":[["trace back","phr v","kökenine inmek","Food historians can trace this spice blend back to the 1600s."],["prevent","v","önlemek","Proper storage helps prevent fresh produce from spoiling."],["cut down","phr v","kesmek","Loggers cut down thousands of trees to clear cattle pastures."],["burn down","phr v","yakıp kül etmek","Careless campfires can burn down an entire hillside in hours."],["harvest","v","hasat etmek","Farmers harvest olives by hand across the Aegean every autumn."],["manufacture","v","üretmek","The plant manufactures eco-friendly packaging from corn starch."]]},{"id":"u8d","name":"Insight B2 · Unit 8D","words":[["classic dish","adj + n","klasik yemek","Lasagna is a classic dish served in many family restaurants."],["fare","n","yemek","The seaside tavern offers simple, fresh Mediterranean fare."],["emergency ration","adj + n","acil durum erzağı","Hikers pack dry biscuits and nuts as an emergency ration."],["extra snack","adj + n","ekstra atıştırmalık","I packed an apple and some nuts in my backpack as an extra snack."],["extra ration","adj + n","ekstra tayın","Soldiers received an extra ration of soup on freezing nights."],["extra portion","adj + n","ekstra porsiyon","After a long mountain hike, he always orders an extra portion of rice."],["extra dish","adj + n","ekstra yemek","We added an extra dish of hummus to share around the table."],["individual portion","adj + n","tek kişilik porsiyon","The chef plated each dessert as a neat individual portion."],["dish","n","yemek","What is your favourite spicy dish to cook at home?"],["order","n","sipariş","Our pizza order arrived piping hot in twenty minutes."],["snack","n","atıştırmalık","Roasted almonds make a quick high-protein afternoon snack."],["light snack","adj + n","hafif atıştırmalık","Have a light snack like a banana thirty minutes before training."],["light dish","adj + n","hafif yemek","On hot July evenings, a cold yoghurt soup is a great light dish."],["wedding banquet","n + n","düğün ziyafeti","Over two hundred relatives gathered for the wedding banquet."],["takeaway","n","paket servis","We were too tired to cook, so we picked up Thai takeaway."],["banquet","n","ziyafet","The palace hall hosted a grand royal banquet for visiting envoys."]]},{"id":"ve8","name":"Vocabulary Extra 8","words":[["ban harmful practices","v phr","zararlı uygulamaları yasaklamak","Governments must ban harmful practices like illegal bottom trawling."],["cause an imbalance","v phr","dengesizliğe yol açmak","Removing top predators can cause an imbalance across the whole forest."],["conserve nature","v phr","doğayı korumak","National parks exist to conserve nature for future generations."],["maintain an ecosystem","v phr","ekosistemi sürdürmek","Clean soil and water are essential to maintain an ecosystem."],["have an impact","v phr","etkisi olmak","Even small daily choices have an impact on plastic pollution."],["overexploit resources","v phr","kaynakları aşırı tüketmek","When industries overexploit resources, fish stocks vanish rapidly."],["prevent fires","v phr","yangınları önlemek","Clearing dry brush along trails helps prevent fires in summer."],["reduce carbon emissions","v phr","karbon salımını azaltmak","Taking electric trains helps reduce carbon emissions significantly."],["threaten a species","v phr","türü tehdit etmek","Shrinking wetlands threaten a species of rare migratory crane."],["destroy a habitat","v phr","yaşam alanını yok etmek","Careless highway construction can destroy a habitat overnight."],["produce toxic waste","v phr","zehirli atık üretmek","Old chemical plants often produce toxic waste that harms rivers."],["protect animals","v phr","hayvanları korumak","Strict marine reserves protect animals during breeding season."],["bake","v","fırında pişirmek","She likes to bake crusty sourdough bread on Sunday mornings."],["barbecue","v/n","mangal","We grilled peppers and chicken on the garden barbecue."],["boil","v","haşlamak","Boil the salted water first before adding the pasta."],["fry","v","kızartmak","Fry the chopped onions gently in olive oil until golden."],["grill","v/n","ızgara","Let's grill some sea bass with lemon and thyme tonight."],["poach","v","poşe etmek","Crack the egg softly into simmering water to poach it cleanly."],["roast","v/n/adj","fırınlamak","Roast the garlic and carrots at high heat until caramelized."],["scramble","v","çırpmak","I usually scramble three eggs with spinach for breakfast."],["steam","v/n","buharda pişirmek","Steam the broccoli for four minutes so it stays crisp and green."],["stew","v/n","güveç","A warm beef and vegetable stew tastes best on snowy nights."],["stir-fry","v","tavada kavurmak","Stir-fry the sliced chicken and peppers over high heat for five minutes."],["toast","v/n","kızartmak","Lightly toast the sesame seeds in a dry pan for extra aroma."],["boiled egg","adj + n","haşlanmış yumurta","He packed two boiled eggs and oats for a quick breakfast."],["stir-fried chicken","adj + n","tavuk sote","Stir-fried chicken with rice is a fast, high-protein meal."],["roast potatoes","adj + n","fırın patates","Crispy rosemary roast potatoes are always the first plate finished."]]},{"id":"r19","name":"Reading 19 · Extinction of Dinosaurs","words":[["alteration","n","değişiklik","A sudden climate alteration reshaped life on Earth forever."],["preserve","v","korumak","Volcanic ash helped preserve delicate dinosaur footprints."],["relatively","adv","nispeten","In geological terms, the mass extinction happened relatively fast."],["become extinct","phr","nesli tükenmek","Non-avian dinosaurs became extinct about sixty-six million years ago."],["conventional","adj","geleneksel","The asteroid theory overturned conventional scientific wisdom."],["determine","v","belirlemek","Rock layers let geologists determine the exact age of the crater."],["estimate","v","tahmin etmek","Scientists estimate the impact released billions of tons of dust."],["eradicate","v","kökünü kazımak","Global darkness and cold eradicated most giant reptiles."]]},{"id":"ws6","name":"Essential Vocab · Worksheet 6","words":[["intervene","v","müdahale etmek","The referee had to intervene when the two players started shoving."],["prohibition","n","yasak","There is a strict prohibition against drones near airport runways."],["accuracy","n","doğruluk","Calibrating the sensors greatly improved our measurement accuracy."],["acknowledge","v","kabul etmek","He was quick to acknowledge his teammate's contribution."],["allocate","v","tahsis etmek","The university will allocate extra funds to engineering labs."],["discrimination","n","ayrımcılık","Workplace laws strictly forbid any form of unfair discrimination."],["exceed","v","aşmak","Never exceed the speed limit on wet mountain roads."],["ignorant","adj","bilgisiz","He admitted he was totally ignorant about classical architecture."],["incorporate","v","dahil etmek","We decided to incorporate a search bar into the flashcard app."],["presumably","adv","muhtemelen","The lights are off, so everyone has presumably gone home."]]}]},{"id":"w13","name":"Week 13","sections":[{"id":"u10a","name":"Insight B2 · Unit 10A","words":[["common good","n","kamu yararı","Paying taxes is important for the common good of the whole country."],["equal rights","n","eşit haklar","Women fought for many years to win equal rights at work."],["law enforcement","n","kolluk","Law enforcement officers arrived quickly after the robbery."],["majority rule","n","çoğunlukçuluk","In our class, decisions are made by majority rule, so we always vote."],["deserted","adj","ıssız","At midnight the streets were completely deserted."],["inhospitable","adj","yaşanmaz","Antarctica is one of the most inhospitable places on Earth."],["disputes","n","anlaşmazlıklar","The two neighbours had several disputes about the garden fence."],["conflict","n/v","çatışma","The conflict between the two countries lasted for ten years."],["argument","n","tartışma","I had an argument with my brother about whose turn it was to wash the dishes."],["row","n","kavga","My parents had a big row about money last night."],["clash","n/v","çekişme","There was a clash between fans of the two teams after the match."],["debate","n/v","münazara","The students held a debate on whether homework should be banned."],["devastated","adj","yıkılmış","She was devastated when she heard that her dog had died."],["smashed","adj","parçalanmış","The thieves got in through a smashed window."],["division of labour","n phr","işbölümü","In our house there is a clear division of labour: I cook and my sister cleans."],["shared responsibility","adj + n","ortak sorumluluk","Keeping the classroom tidy is a shared responsibility."],["sense of community","n phr","topluluk duygusu","Small villages often have a strong sense of community."]]},{"id":"ve10","name":"Vocabulary Extra 10","words":[["communal","adj","ortak","The students share a communal kitchen in the dormitory."],["egalitarian","adj","eşitlikçi","They want to build an egalitarian society where everyone has the same chances."],["extreme","adj","aşırı","Some people hold extreme political views that most others reject."],["mainstream","adj","yaygın","Her music was too strange for mainstream radio at first."],["reactionary","adj","gerici","The reactionary group opposed every new social reform."],["secular","adj","laik","Turkey has a secular education system."],["alternative","adj","alternatif","They chose an alternative lifestyle and moved to a farm."],["class-based","adj","sınıfsal","In a class-based society, your family background decides your future."],["moderate","adj","ılımlı","He has moderate opinions and always tries to find a middle way."],["radical","adj","radikal","The new manager made radical changes to the company."],["spiritual","adj","manevi","For many people, yoga is a spiritual experience as well as exercise."],["private","adj","özel","He goes to a private school, so his parents pay fees."],["society","n","toplum","Technology has changed modern society in many ways."],["groups","n","gruplar","The teacher divided us into groups of four."],["views","n","görüşler","Everyone in the debate shared their views on climate change."],["institution","n","kurum","A university is an educational institution."],["lifestyle","n","yaşam tarzı","Eating well and sleeping enough are part of a healthy lifestyle."],["technology","n","teknoloji","New technology makes it easier to learn languages online."],["activity","n","etkinlik","Swimming is my favourite after-school activity."],["punishment","n","ceza","As a punishment for being late, he had to stay after class."],["be economical with the truth","idiom","kıvırmak","The politician was being economical with the truth about the costs."],["be politically correct","adj phr","politik doğruculuk","He tries to be politically correct and avoids words that might offend people."],["quick off the mark","idiom","atik","She was quick off the mark and answered the question before anyone else."],["boil down to","phr v","özetlenmek","The whole problem boils down to a lack of money."],["capitalize on","phr v","faydalanmak","The team capitalized on the other side's mistakes and won the game."],["come under fire","idiom","eleştirilmek","The school came under fire for cancelling the trip."],["pluck (a number) out of the air","idiom","uydurmak","He didn't check the facts; he just plucked a number out of the air."],["set the record straight","idiom","düzeltmek","I want to set the record straight: I didn't break the vase."],["talk up","phr v","övmek","The company talked up its new phone, but it wasn't very good."],["toe the line","idiom","uymak","If you want to stay on the team, you need to toe the line."]]},{"id":"r21","name":"Reading 21 · Spanish Exploration","words":[["seek","v","aramak","Early explorers sailed west to seek a faster spice route."],["on behalf of","phr","adına","The captain claimed the distant island on behalf of the crown."],["expand","v","genişletmek","European powers rushed to expand their overseas trade networks."],["approach","v","yaklaşmak","Three wooden ships began to approach the foggy coastline."],["concur","v","hemfikir olmak","Modern historians largely concur on the impact of those voyages."],["encounter","v","karşılaşmak","Sailors often encountered unfamiliar storms across the Atlantic."],["give rise to","phr","yol açmak","New trade routes gave rise to dramatic cultural exchanges."],["intense","adj","yoğun","Rivalry between empires grew intense over silver and gold."]]}]}];
+
+// --- veri hazırlığı
+const ALL = [];
+const USED_KEYS = new Set();
+WEEKS.forEach(w => w.sections.forEach(s => s.words.forEach(([en,pos,tr,ex]) => {
+  let key = w.id + "|" + en;
+  if (USED_KEYS.has(key)) key = w.id + "|" + s.id + "|" + en;
+  USED_KEYS.add(key);
+  ALL.push({ key, en, pos, tr, ex, week:w.id, weekName:w.name, sec:s.id, secName:s.name });
+})));
+
+const STORE_KEY = "kelime-kartlari-unlem-v1";
+const THEME_KEY = "kelime-kartlari-theme-v1";
+let flagged = new Set();
+try {
+  const raw = localStorage.getItem(STORE_KEY);
+  if (raw) flagged = new Set(JSON.parse(raw));
+} catch(e) {}
+function saveFlags() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify([...flagged])); } catch(e) {}
+}
+
+// --- tema yönetimi
+const $ = id => document.getElementById(id);
+function applyTheme(t) {
+  if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
+  else document.documentElement.removeAttribute("data-theme");
+  const isDark = t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  $("themeBtn").textContent = isDark ? "☀" : "☾";
+}
+try { applyTheme(localStorage.getItem(THEME_KEY)); } catch(e) { applyTheme(null); }
+$("themeBtn").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const next = cur ? (cur === "dark" ? "light" : "dark") : (prefersDark ? "light" : "dark");
+  try { localStorage.setItem(THEME_KEY, next); } catch(e) {}
+  applyTheme(next);
+};
+
+// --- durum
+let state = { mode:null, week:null, filter:"all", order:[], i:0, flipped:false, shuffled:false };
+let navTimer = null;
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+}
+
+// --- arama
+function renderSearch() {
+  const q = $("searchInput").value.trim().toLowerCase();
+  $("searchClear").hidden = !q;
+  if (!q) {
+    $("searchResults").hidden = true;
+    $("homeLists").hidden = false;
+    return;
+  }
+  $("homeLists").hidden = true;
+  $("searchResults").hidden = false;
+  const hits = ALL.filter(x => x.en.toLowerCase().includes(q) || x.tr.toLowerCase().includes(q)).slice(0, 40);
+  if (!hits.length) {
+    $("searchResults").innerHTML = `<div class="empty"><b>Sonuç bulunamadı</b>"${esc(q)}" ile eşleşen kelime yok.</div>`;
+    return;
+  }
+  $("searchResults").innerHTML = hits.map(x => `
+    <button class="s-item" data-jump="${esc(x.key)}">
+      <div>
+        <div class="s-en">${esc(x.en)}</div>
+        <div class="s-meta">${esc(x.weekName)} · ${esc(x.secName)}</div>
+      </div>
+      <div class="s-tr">${esc(x.tr)}</div>
+    </button>
+  `).join("");
+  document.querySelectorAll("[data-jump]").forEach(btn => {
+    btn.onclick = () => {
+      const item = ALL.find(x => x.key === btn.dataset.jump);
+      if (!item) return;
+      openStudy("week", item.week, item.key);
+    };
+  });
+}
+$("searchInput").addEventListener("input", renderSearch);
+$("searchClear").onclick = () => { $("searchInput").value = ""; renderSearch(); $("searchInput").focus(); };
+
+// --- ana ekran
+function renderHome() {
+  $("homeSub").textContent = `P4-F 2026–2027 · ${WEEKS.length} Hafta · ${ALL.length} Kelime`;
+  $("weeks").innerHTML = WEEKS.map(w => {
+    const n = w.sections.reduce((a,s) => a + s.words.length, 0);
+    const f = ALL.filter(x => x.week === w.id && flagged.has(x.key)).length;
+    return `<button class="folder" data-week="${w.id}">
+      <span class="eyebrow">${w.sections.length} bölüm</span>
+      <span class="name">${esc(w.name)}</span>
+      <span class="meta">${n} kelime${f ? ` · ${f} !` : ""}</span>
+      <span class="sections-meta">${w.sections.map(s => esc(s.name)).join(" · ")}</span>
+    </button>`;
+  }).join("");
+
+  const fc = ALL.filter(x => flagged.has(x.key)).length;
+  $("special").innerHTML = `<button class="folder flagged" data-flagged="1" ${fc ? "" : "disabled"}>
+    <span class="bang">!</span>
+    <span class="eyebrow">Klasör</span>
+    <span class="name">Ünlemlenenler</span>
+    <span class="meta">${fc ? fc + " kelime" : "Henüz boş. Kartlardaki ! tuşuna bas, kelime buraya gelsin."}</span>
+  </button>`;
+
+  document.querySelectorAll("[data-week]").forEach(b => b.onclick = () => openStudy("week", b.dataset.week));
+  const fb = document.querySelector("[data-flagged]");
+  if (fc && fb) fb.onclick = () => openStudy("flagged");
+}
+
+// --- çalışma ekranı
+function pool() {
+  if (state.mode === "flagged") return ALL.filter(x => flagged.has(x.key));
+  let p = ALL.filter(x => x.week === state.week);
+  if (state.filter === "flag") p = p.filter(x => flagged.has(x.key));
+  else if (state.filter !== "all") p = p.filter(x => x.sec === state.filter);
+  return p;
+}
+function buildOrder(keepKey) {
+  let p = pool().map(x => x.key);
+  if (state.shuffled) {
+    for (let i = p.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [p[i], p[j]] = [p[j], p[i]];
+    }
+  }
+  state.order = p;
+  const k = keepKey ? p.indexOf(keepKey) : -1;
+  state.i = k >= 0 ? k : Math.min(state.i, Math.max(0, p.length - 1));
+  state.flipped = false;
+}
+function openStudy(mode, week, focusKey) {
+  if (navTimer) { clearTimeout(navTimer); navTimer = null; }
+  state = { mode, week: week || null, filter: "all", order: [], i: 0, flipped: false, shuffled: false };
+  $("home").hidden = true;
+  $("study").hidden = false;
+  $("studyTitle").textContent = mode === "flagged" ? "Ünlemlenenler" : WEEKS.find(w => w.id === week).name;
+  buildOrder(focusKey);
+  renderChips();
+  renderCard();
+  window.scrollTo(0, 0);
+}
+function closeStudy() {
+  if (navTimer) { clearTimeout(navTimer); navTimer = null; }
+  $("study").hidden = true;
+  $("home").hidden = false;
+  renderHome();
+}
+
+function renderChips() {
+  let opts = [];
+  if (state.mode === "week") {
+    const w = WEEKS.find(w => w.id === state.week);
+    opts = [["all", "Tümü"], ...w.sections.map(s => [s.id, s.name]), ["flag", "! Ünlemliler"]];
+  }
+  $("chips").innerHTML = opts.map(([id, l]) =>
+    `<button class="chip" data-f="${id}" aria-pressed="${state.filter === id}">${esc(l)}</button>`
+  ).join("");
+  $("chips").hidden = !opts.length;
+  document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => {
+    state.filter = b.dataset.f;
+    state.i = 0;
+    buildOrder();
+    renderChips();
+    renderCard();
+  });
+  $("shuffleBtn").classList.toggle("on", state.shuffled);
+  $("shuffleBtn").setAttribute("aria-pressed", state.shuffled);
+}
+
+function highlight(ex, en) {
+  const cleaned = en.replace(/\(.*?\)/g, "").split("/")[0].replace(/^(to be|to|be|the|a|an)\s+/i, "").trim();
+  const words = cleaned.split(/\s+/).filter(w => w.length >= 3 && !/^(the|and|for|with|into|from|your|one's|sb's|sth)$/i.test(w));
+  const base = words[0] || cleaned.split(/\s+/)[0] || "";
+  if (!base || base.length < 2) return esc(ex);
+  const stem = base.length > 4 ? base.slice(0, base.length - (base.endsWith("e") || base.endsWith("y") ? 1 : 0)) : base;
+  const safe = esc(ex);
+  try {
+    const re = new RegExp("\\b(" + stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "[a-z'-]*)", "i");
+    return safe.replace(re, "<mark>$1</mark>");
+  } catch(e) {
+    return safe;
+  }
+}
+
+function syncFlagUI(isF) {
+  const b = $("flagBtn");
+  if (b) {
+    b.setAttribute("aria-pressed", isF);
+    b.title = b.ariaLabel = isF ? "Ünlemi kaldır" : "Ünlemle";
+  }
+  const tb = $("flagTextBtn");
+  if (tb) {
+    tb.classList.toggle("on", isF);
+    tb.setAttribute("aria-pressed", isF);
+    tb.textContent = isF ? "! Ünlemli" : "! Ünlemle";
+  }
+}
+
+function renderCard(enterDir) {
+  const area = $("cardArea");
+  const total = state.order.length;
+  $("controlsWrap").hidden = !total;
+  if (!total) {
+    $("count").textContent = "0 / 0";
+    $("fill").style.width = "0";
+    area.innerHTML = `<div class="empty"><div class="big">!</div><b>Bu klasörde kart yok</b>Çalışırken zorlandığın kelimelerde ! tuşuna bas; burada toplanırlar.</div>`;
+    return;
+  }
+  const w = ALL.find(x => x.key === state.order[state.i]);
+  const isF = flagged.has(w.key);
+  $("count").textContent = `${state.i + 1} / ${total}`;
+  $("fill").style.width = ((state.i + 1) / total * 100) + "%";
+  const metaHint = state.mode === "flagged" ? `${w.weekName} · ${w.secName}` : w.secName;
+  const enterClass = enterDir === "next" ? " enter-from-right" : (enterDir === "prev" ? " enter-from-left" : "");
+
+  area.innerHTML = `<div class="stage${enterClass}" id="stage">
+    <button class="flagbtn" id="flagBtn" aria-pressed="${isF}" aria-label="${isF ? "Ünlemi kaldır" : "Ünlemle"}" title="${isF ? "Ünlemi kaldır" : "Ünlemle"}">!</button>
+    <div class="card ${state.flipped ? "flipped" : ""}" id="card" role="button" tabindex="0" aria-label="Kartı çevir">
+      <div class="face front-face">
+        <div class="face-inner">
+          <div class="face-top"><span class="pos">${esc(w.pos)}</span></div>
+          <div class="front-word">${esc(w.en)}</div>
+          <div class="hint">${esc(metaHint)} · çevirmek için dokun</div>
+        </div>
+      </div>
+      <div class="face back-face">
+        <div class="face-inner">
+          <div class="face-top"><span class="pos">${esc(w.pos)}</span></div>
+          <div class="tr">${esc(w.tr)}</div>
+          <div class="en-small">${esc(w.en)}</div>
+          <div class="ex-label">Örnek</div>
+          <div class="ex">${highlight(w.ex, w.en)}</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+
+  syncFlagUI(isF);
+
+  const stageEl = $("stage");
+  const cardEl = $("card");
+  let startX = 0, startY = 0, curX = 0, dragging = false, lockedVertical = false, swiped = false;
+
+  cardEl.addEventListener("touchstart", e => {
+    if (e.touches.length !== 1 || navTimer) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    curX = 0;
+    dragging = false;
+    lockedVertical = false;
+    swiped = false;
+    stageEl.classList.remove("enter-from-right", "enter-from-left", "snap-back");
+  }, { passive: true });
+
+  cardEl.addEventListener("touchmove", e => {
+    if (e.touches.length !== 1 || lockedVertical || navTimer) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+    if (!dragging) {
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+        lockedVertical = true;
+        return;
+      }
+      if (Math.abs(dx) > 8) dragging = true;
+      else return;
+    }
+    curX = dx;
+    const rot = Math.max(-10, Math.min(10, dx * 0.035));
+    const op = Math.max(0.55, 1 - Math.abs(dx) / 480);
+    stageEl.style.transform = `translate3d(${dx}px, 0, 0) rotate(${rot}deg)`;
+    stageEl.style.opacity = op;
+  }, { passive: true });
+
+  cardEl.addEventListener("touchend", () => {
+    if (!dragging) return;
+    dragging = false;
+    if (Math.abs(curX) > 65) {
+      swiped = true;
+      const dir = curX < 0 ? 1 : -1;
+      stageEl.style.transform = "";
+      stageEl.style.opacity = "";
+      animateMove(dir);
+    } else {
+      stageEl.classList.add("snap-back");
+      stageEl.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
+      stageEl.style.opacity = "1";
+    }
+  }, { passive: true });
+
+  cardEl.addEventListener("touchcancel", () => {
+    if (!dragging) return;
+    dragging = false;
+    stageEl.classList.add("snap-back");
+    stageEl.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
+    stageEl.style.opacity = "1";
+  }, { passive: true });
+
+  cardEl.onclick = () => {
+    if (swiped) { swiped = false; return; }
+    flip();
+  };
+
+  $("flagBtn").onclick = e => { e.stopPropagation(); toggleFlag(); };
+}
+
+function flip() {
+  state.flipped = !state.flipped;
+  const c = $("card");
+  if (c) c.classList.toggle("flipped", state.flipped);
+}
+
+function commitMove(d) {
+  if (!state.order.length) return;
+  if (d === 1 && (state.mode === "flagged" || state.filter === "flag") && !flagged.has(state.order[state.i])) {
+    buildOrder();
+    if (state.i >= state.order.length) state.i = 0;
+    renderCard("next");
+    return;
+  }
+  state.i = (state.i + d + state.order.length) % state.order.length;
+  state.flipped = false;
+  renderCard(d > 0 ? "next" : "prev");
+}
+
+function animateMove(d) {
+  if (!state.order.length) return;
+  if (navTimer) {
+    clearTimeout(navTimer);
+    navTimer = null;
+    commitMove(d);
+    return;
+  }
+  const stageEl = $("stage");
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!stageEl || reduced) {
+    commitMove(d);
+    return;
+  }
+  stageEl.classList.remove("enter-from-right", "enter-from-left", "snap-back");
+  stageEl.classList.add(d > 0 ? "slide-out-left" : "slide-out-right");
+  navTimer = setTimeout(() => {
+    navTimer = null;
+    commitMove(d);
+  }, 190);
+}
+
+function toggleFlag() {
+  const key = state.order[state.i];
+  if (!key) return;
+  if (flagged.has(key)) flagged.delete(key); else flagged.add(key);
+  saveFlags();
+  syncFlagUI(flagged.has(key));
+}
+
+$("backBtn").onclick = closeStudy;
+$("prevBtn").onclick = () => animateMove(-1);
+$("nextBtn").onclick = () => animateMove(1);
+$("flipBtn").onclick = flip;
+$("flagTextBtn").onclick = toggleFlag;
+$("shuffleBtn").onclick = () => {
+  if (navTimer) { clearTimeout(navTimer); navTimer = null; }
+  state.shuffled = !state.shuffled;
+  buildOrder(state.order[state.i]);
+  if (state.shuffled) state.i = 0;
+  renderChips();
+  renderCard();
+};
+
+document.addEventListener("keydown", e => {
+  if ($("study").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === " " || e.key === "Enter") {
+    if (document.activeElement && document.activeElement.classList.contains("chip")) return;
+    e.preventDefault();
+    flip();
+  }
+  else if (e.key === "ArrowRight") animateMove(1);
+  else if (e.key === "ArrowLeft") animateMove(-1);
+  else if (e.key === "!" || e.key === "f" || e.key === "F") toggleFlag();
+  else if (e.key === "Escape") closeStudy();
+});
+
+renderHome();
+</script>
+</body>
+</html>
